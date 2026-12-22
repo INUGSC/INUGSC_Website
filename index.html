@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>INUGSC 2027 | International Undergraduate Surgical Conference</title>
         <meta name="description" content="The International Undergraduate Surgical Conference marks its 16th anniversary on 30 and 31 January 2027 at UCL East, London." />
-        <meta name="theme-color" content="#1d1d5f" />
+        <meta name="theme-color" content="#0e0e33" />
         <link rel="icon" href="/favicon.ico" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://inugsc.org/" />
@@ -14,7 +14,7 @@
         <meta property="og:image" content="https://inugsc.org/img/og_inugsc_2027.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="preload" href="/font/LibreBaskerville-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-        <link rel="stylesheet" href="/site.css?v=5aab7299" />
+        <link rel="stylesheet" href="/site.css?v=3902dd86" />
     </head>
     <body>
         <a class="skip_link" href="#main">Skip to content</a>
@@ -32,7 +32,10 @@
                 <ul>
                     <li><a href="#about">About</a></li>
                     <li><a href="#venue">Date and venue</a></li>
-                    <li><a href="#speakers">Speakers and workshops</a></li>
+                    <li><a href="#speakers">Speakers</a></li>
+                    <li><a href="#workshops">Workshops</a></li>
+                    <li><a href="#olympiad">Surgical Olympiad</a></li>
+                    <li><a href="#hackathon">Hackathon</a></li>
                     <li><a href="#abstract_competition">Abstract competition</a></li>
                     <li><a href="/committee/">Committee</a></li>
                     <li><a href="#partner">Partner with us</a></li>
@@ -342,18 +345,330 @@
                 </div>
             </section>
 
-            <section class="coming_soon band_deep" aria-label="Speakers and workshops">
-                <div class="coming_soon_pair">
-                    <div class="coming_soon_item reveal" id="speakers">
-                        <h2>Speakers</h2>
-                        <p>Keynote lectures from leading surgeons.</p>
+            <section class="keynotes band_deep" id="speakers" aria-labelledby="speakers_heading">
+                <h2 class="panel_heading reveal" id="speakers_heading">Keynote speakers</h2>
+                <ul class="keynote_list">
+                    <li class="keynote reveal">
+                        <div class="keynote_card">
+                            <div class="keynote_front">
+                                <div class="keynote_portrait">
+                                    <img src="/img/people/muller.jpg" alt="Prof Elmi Muller" width="242" height="242" loading="lazy" />
+                                    <svg class="ring ring_flying" viewBox="0 0 146 146" aria-hidden="true"><path class="ring_dots" d="M42.79 24.66A57 57 0 1 1 24.66 42.79" pathLength="64" /><path class="ring_plane" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="translate(32.4 32.4) rotate(45) scale(.72) translate(-11.5 -12)" /></svg>
+                                </div>
+                                <div class="keynote_text">
+                                    <p class="keynote_from">Flying in from South Africa</p>
+                                    <h3 class="keynote_name">Prof Elmi Muller</h3>
+                                    <p class="keynote_role">Dean of Medicine and Health Sciences, Stellenbosch University</p>
+                                    <p class="keynote_feat">Performed the world’s <span class="gold">first</span> HIV-positive to HIV-positive kidney transplant</p>
+                                    <button class="keynote_flip" type="button" aria-expanded="false" aria-controls="bio_muller">Full bio<span class="visually_hidden"> of Prof Elmi Muller</span></button>
+                                </div>
+                            </div>
+                            <div class="keynote_back" id="bio_muller">
+                                <div class="keynote_bio">
+                                    <p class="keynote_bio_name" aria-hidden="true">Prof Elmi Muller</p>
+                                    <p>Professor Elmi Muller is a transplant surgeon and the Dean of the Faculty of Medicine and Health Sciences at Stellenbosch University in South Africa, the first woman to hold that role.</p>
+                                    <p>She qualified in medicine at the University of Pretoria and trained in general surgery at the University of Cape Town. From 2012 to 2021 she headed the Transplant Unit at Groote Schuur Hospital in Cape Town, the hospital where the world’s first human heart transplant was performed, and for part of that time she also headed the Division of General Surgery. She has been doing transplant surgery for twenty years and still operates, running a kidney transplant practice alongside the deanship.</p>
+                                    <p>At Groote Schuur she pioneered the world’s first kidney transplantation from HIV-positive donor to HIV-positive recipient. That work changed transplant practice and policy internationally and helped bring about the HOPE Act in the United States. Along the way she completed a PhD in surgery and an MBA. She holds the MRCS (Edinburgh), FCS(SA) and FACS, and is an A1-rated researcher with South Africa’s National Research Foundation.</p>
+                                    <p>She is Immediate Past President of The Transplantation Society and chairs the Lancet Commission on Transplantation.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="keynote reveal">
+                        <div class="keynote_card">
+                            <div class="keynote_front">
+                                <div class="keynote_portrait">
+                                    <img src="/img/people/giannou.jpg" alt="Dr Christos Giannou" width="242" height="242" loading="lazy" />
+                                    <svg class="ring ring_flying" viewBox="0 0 146 146" aria-hidden="true"><path class="ring_dots" d="M42.79 24.66A57 57 0 1 1 24.66 42.79" pathLength="64" /><path class="ring_plane" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="translate(32.4 32.4) rotate(45) scale(.72) translate(-11.5 -12)" /></svg>
+                                </div>
+                                <div class="keynote_text">
+                                    <p class="keynote_from">Flying in from Greece</p>
+                                    <h3 class="keynote_name">Dr Christos Giannou</h3>
+                                    <p class="keynote_role">War surgeon and Honorary Senior Lecturer, Queen Mary University</p>
+                                    <p class="keynote_feat">Former <span class="gold">Head Surgeon</span> of the International Committee of the Red Cross</p>
+                                    <button class="keynote_flip" type="button" aria-expanded="false" aria-controls="bio_giannou">Full bio<span class="visually_hidden"> of Dr Christos Giannou</span></button>
+                                </div>
+                            </div>
+                            <div class="keynote_back" id="bio_giannou">
+                                <div class="keynote_bio">
+                                    <p class="keynote_bio_name" aria-hidden="true">Dr Christos Giannou</p>
+                                    <p>Dr Christos Giannou is a war surgeon with decades of experience providing surgical care in conflict zones. Born in Toronto in 1949, he studied at universities across Canada, Algeria, France and Egypt.</p>
+                                    <p>From 1980–1990, he worked with the Palestine Red Crescent Society during the Lebanese Civil War, serving as director and sole surgeon of the Shatila refugee camp hospital from 1985–1988. He subsequently worked with the International Committee of the Red Cross (ICRC) in conflict zones including Somalia, Cambodia, Afghanistan, Burundi and Chechnya.</p>
+                                    <p>He served as Head Surgeon of the ICRC in Geneva from 1998–2005 and contributed to international campaigns against blinding laser weapons and anti-personnel landmines. He was appointed a Member of the Order of Canada in 1990 and awarded the Star of Palestine in 1987 in recognition of his humanitarian contributions.</p>
+                                    <p>He continues to train surgeons in war surgery and trauma care, including missions to the Syrian–Turkish border. He is an Honorary Senior Lecturer at Queen Mary University of London and teaches emergency surgery at the National and Kapodistrian University of Athens. He is also the senior author of the ICRC’s War Surgery manuals and First Aid in Armed Conflict.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="keynote reveal">
+                        <div class="keynote_card">
+                            <div class="keynote_front">
+                                <div class="keynote_portrait">
+                                    <img src="/img/people/ashkan.jpg" alt="Prof Keyoumars Ashkan MBE" width="242" height="242" loading="lazy" />
+                                    <svg class="ring" viewBox="0 0 146 146" aria-hidden="true"><circle class="ring_dots" cx="73" cy="73" r="57" pathLength="68" /></svg>
+                                </div>
+                                <div class="keynote_text">
+                                    <p class="keynote_from">King’s College London</p>
+                                    <h3 class="keynote_name">Prof Keyoumars Ashkan MBE</h3>
+                                    <p class="keynote_role">Consultant Neurosurgeon and Professor of Neurosurgery</p>
+                                    <p class="keynote_feat"><span class="gold">900+</span> papers, abstracts and book chapters, and UK Clinician of the Year 2018</p>
+                                    <button class="keynote_flip" type="button" aria-expanded="false" aria-controls="bio_ashkan">Full bio<span class="visually_hidden"> of Prof Keyoumars Ashkan MBE</span></button>
+                                </div>
+                            </div>
+                            <div class="keynote_back" id="bio_ashkan">
+                                <div class="keynote_bio">
+                                    <p class="keynote_bio_name" aria-hidden="true">Prof Keyoumars Ashkan MBE</p>
+                                    <p>Professor Ashkan is the lead for Functional and Oncological Neurosurgery at King’s College Hospital, London. His clinical practice covers the 4.5 million population of South East London and Kent. He has particular expertise in treatment of complex brain tumours including awake surgery, radiosurgery, robotics, laser ablation and immunotherapy.</p>
+                                    <p>At the University, he holds Professorships at the Institute of Psychiatry, Psychology &amp; Neuroscience as well as the School of Biomedical Engineering &amp; Imaging Sciences, King’s College London. Nationally, he is an Elected Council Member of the Society of British Neurological Surgeons and the British Neuro-Oncology Society. He led the Brain Tumour Genomics England Clinical Interpretation Partnership Section of Genomics England.</p>
+                                    <p>He has won over 20 academic prizes and scholarships. He has attended, chaired or presented papers in over 400 national and international meetings and published over 900 full papers, abstracts and book chapters. In 2018 he was voted UK Clinician of the Year nominated by the Brain Tumour Charity.</p>
+                                    <p>Professor Ashkan is an accomplished pianist with a degree and diploma in music. His surgery to remove a brain tumour whilst the patient played the violin attracted the global audience and put neurosurgery at the forefront of public mind. He was recognised with an MBE for Services to Neurosurgery in 2025 New Year Honours List.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="keynote reveal">
+                        <div class="keynote_card">
+                            <div class="keynote_front">
+                                <div class="keynote_portrait">
+                                    <img src="/img/people/chand.jpg" alt="Prof Manish Chand" width="242" height="242" loading="lazy" />
+                                    <svg class="ring" viewBox="0 0 146 146" aria-hidden="true"><circle class="ring_dots" cx="73" cy="73" r="57" pathLength="68" /></svg>
+                                </div>
+                                <div class="keynote_text">
+                                    <p class="keynote_from">University College London</p>
+                                    <h3 class="keynote_name">Prof Manish Chand</h3>
+                                    <p class="keynote_role">Robotic Colorectal Surgeon, University College Hospital</p>
+                                    <p class="keynote_feat">Several <span class="gold">first-in-human</span> studies and 250+ published articles</p>
+                                    <button class="keynote_flip" type="button" aria-expanded="false" aria-controls="bio_chand">Full bio<span class="visually_hidden"> of Prof Manish Chand</span></button>
+                                </div>
+                            </div>
+                            <div class="keynote_back" id="bio_chand">
+                                <div class="keynote_bio">
+                                    <p class="keynote_bio_name" aria-hidden="true">Prof Manish Chand</p>
+                                    <p>Professor Manish Chand is a robotic colorectal surgeon at University College Hospital, London, and a tenured Clinical Academic at University College London. He is recognised globally as a key opinion leader in robotics and innovation, and has conducted several first-in-man studies out of his tech transfer lab at UCL.</p>
+                                    <p>He trained at the Royal Free Hospital and King’s College London, graduating with an MBBS (Hons) and a first-class BSc in Neurosciences, before higher surgical training in the Wessex region. He completed his PhD at Imperial College London with the MERCURY Study Group, and also holds an MBA, the FRCS and the FASCRS.</p>
+                                    <p>His research focuses on surgical technology, including image-guided surgery, AI and Augmented Reality, and their integration into the next generation of robotic platforms. A researcher at the UCL Hawkes Institute, he has published over 250 peer-reviewed articles and holds NIHR and EAES grants.</p>
+                                    <p>He sits on the technology committees of the ACS, EAES and ASCRS. He also advises a number of companies, from start-ups to large established firms, on taking new innovations through to commercialisation and adoption. He has a long history of working with healthcare teams in Malta and is a Knight of the Maltese Order.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="workshops band_navy" id="workshops" aria-labelledby="workshops_heading">
+                <div class="workshops_head reveal">
+                    <h2 class="panel_heading" id="workshops_heading">Workshops</h2>
+                    <p class="panel_sub">Hands-on sessions in surgical skills.</p>
+                </div>
+                <ul class="workshop_list" role="list">
+                    <li class="workshop" role="listitem">
+                        <h3 class="workshop_title"><button type="button" aria-expanded="true" aria-controls="workshop_trauma"><span class="workshop_number" aria-hidden="true">01</span><span>Major Trauma Simulation with Calian</span></button></h3>
+                        <div class="workshop_panel" id="workshop_trauma">
+                            <div class="workshop_inner">
+                                <figure class="workshop_picture">
+                                    <img src="/img/workshops/trauma.jpg" alt="A Calian casualty actor in injury make-up" width="528" height="307" loading="lazy" />
+                                    <figcaption>Casualty actor in injury make-up. Photo: Calian</figcaption>
+                                </figure>
+                                <p>Train with Calian, the trauma simulation company that prepares <span class="gold">British Army soldiers and medics</span> for the realities of war and supports exercises for NATO and the Canadian Army. In scenes inspired by real-life accidents, your small team will triage and treat professional casualty actors in lifelike injury make-up. Each casualty gets better or worse depending on what you do, so think clearly, communicate and act under pressure.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="workshop" role="listitem">
+                        <h3 class="workshop_title"><button type="button" aria-expanded="true" aria-controls="workshop_spine"><span class="workshop_number" aria-hidden="true">02</span><span>Cervical and Thoracic Fixation with VB Spine</span></button></h3>
+                        <div class="workshop_panel" id="workshop_spine">
+                            <div class="workshop_inner">
+                                <figure class="workshop_picture">
+                                    <img src="/img/workshops/spine.jpg" alt="Screws and a rod fixed along a model of the spine" width="528" height="307" loading="lazy" />
+                                    <figcaption>Image: VB Spine</figcaption>
+                                </figure>
+                                <p>With <span class="gold">support from VB Spine</span>, this workshop uses cervical and thoracic spine models for you to practise screw fixation, a technique used to stabilise the spine after trauma, deformity and degenerative disease. Industry specialists and neurosurgeons will guide you through the instruments and implants, giving you a rare chance to learn from experts and use <span class="gold">professional-grade equipment</span>, such as drills and ultrasonics.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="workshop" role="listitem">
+                        <h3 class="workshop_title"><button type="button" aria-expanded="true" aria-controls="workshop_cabg"><span class="workshop_number" aria-hidden="true">03</span><span>Coronary Artery Bypass Graft Surgery</span></button></h3>
+                        <div class="workshop_panel" id="workshop_cabg">
+                            <div class="workshop_inner">
+                                <figure class="workshop_picture">
+                                    <img src="/img/workshops/cabg.jpg" alt="A graft being sewn to a coronary artery during an operation" width="528" height="315" loading="lazy" />
+                                    <figcaption>A real CABG. Photo: Seco et al. 2021, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (cropped)</figcaption>
+                                </figure>
+                                <p>Step into the world of cardiac surgery with this hands-on CABG wet lab. Delegates will be guided through the principles of coronary revascularisation before practising on a porcine heart. Participants will <span class="gold">perform a graft anastomosis</span>, developing fine suturing technique, delicate tissue handling and precise hand-eye coordination in a realistic, focused surgical simulation environment.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="workshop" role="listitem">
+                        <h3 class="workshop_title"><button type="button" aria-expanded="true" aria-controls="workshop_flexor"><span class="workshop_number" aria-hidden="true">04</span><span>Flexor Tendon Repair</span></button></h3>
+                        <div class="workshop_panel" id="workshop_flexor">
+                            <div class="workshop_inner">
+                                <figure class="workshop_picture">
+                                    <img src="/img/workshops/flexor.jpg" alt="A delegate suturing at a workshop at INUGSC 2026" width="528" height="315" loading="lazy" />
+                                    <figcaption>At INUGSC 2026. Photo: @h.s1L</figcaption>
+                                </figure>
+                                <p>Using an avian tendon model, delegates will step into the shoes of a hand surgeon and master one of orthopaedics and plastics’ most demanding repairs. Working with microsurgical tools under magnification, you will practise placing a <span class="gold">Modified Kessler core suture</span> before putting your repair to the test. No prior tendon suturing experience required.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="workshops_end" role="listitem">More workshops to be announced.</li>
+                </ul>
+            </section>
+
+            <section class="feature feature_pictured band_deep" id="olympiad" aria-labelledby="olympiad_heading">
+                <img class="feature_photo" src="/img/olympiad.jpg" alt="A team of students in gloves and aprons round an operating table at INUGSC 2026" width="1700" height="1010" loading="lazy" />
+                <div class="feature_head reveal">
+                    <p class="feature_label">New for 2027</p>
+                    <h2 class="feature_heading" id="olympiad_heading">The Surgical Olympiad</h2>
+                    <p class="feature_tagline">Send a team from your medical school</p>
+                    <p class="panel_sub">An international inter-university surgical competition. Saturday 30 January 2027.</p>
+                </div>
+                <div class="feature_intro reveal">
+                    <p>The Surgical Olympiad is a team competition held on the first day of INUGSC 2027. Teams of four from medical schools across the UK and abroad rotate through six hands-on surgical stations, competing against each other for prizes. The stations are inspired by real surgical cases, and your team is the one operating. What each station tests stays secret until the day.</p>
+                    <p class="feature_call">Put your medical school’s skills to the test and claim the <span class="gold">very first</span> Olympiad title for your university.</p>
+                </div>
+                <div class="stream reveal">
+                    <h3 class="feature_subheading">A <span class="gold">second stream</span>, alongside the conference</h3>
+                    <p>A brand-new stream that runs alongside the main conference on the Saturday. You still watch the Saturday keynotes, and join the full conference on Sunday.</p>
+                </div>
+                <ol class="path">
+                    <li>
+                        <p class="path_when">Saturday morning</p>
+                        <h4 class="path_what">Three stations</h4>
+                    </li>
+                    <li>
+                        <p class="path_when">Saturday afternoon</p>
+                        <h4 class="path_what">Three more</h4>
+                    </li>
+                    <li>
+                        <p class="path_when">Sunday</p>
+                        <h4 class="path_what">The full conference</h4>
+                    </li>
+                </ol>
+                <div class="notes reveal">
+                    <div>
+                        <h4>The day</h4>
+                        <p>9:00 to 18:00 on Saturday 30 January 2027.</p>
                     </div>
-                    <div class="coming_soon_item reveal" id="workshops">
-                        <h2>Workshops</h2>
-                        <p>Hands-on sessions in surgical skills.</p>
+                    <div>
+                        <h4>The team</h4>
+                        <p>Four per team. No full team? Register as two or three, or on your own, and we will put you in a team.</p>
+                    </div>
+                    <div>
+                        <h4>The venue</h4>
+                        <p>Marshgate, UCL East, Queen Elizabeth Olympic Park, a 10-minute walk from Stratford station.</p>
                     </div>
                 </div>
-                <p class="coming_soon_line">Coming soon.</p>
+                <p class="feature_label steps_label">How to enter</p>
+                <h3 class="feature_subheading">Two tickets, <span class="gold">three steps</span></h3>
+                <ol class="feature_steps">
+                    <li>
+                        <h4>Buy an in-person ticket</h4>
+                        <p>A standard in-person INUGSC ticket (<span class="gold">£40 to £47</span>, depending on membership) from the UCL Students’ Union page.</p>
+                    </li>
+                    <li>
+                        <h4>Register your team</h4>
+                        <p><span class="gold">Every team member</span> fills in the Olympiad form (about 3 minutes), using the same email as their ticket.</p>
+                    </li>
+                    <li>
+                        <h4>Buy the Olympiad add-on</h4>
+                        <p>Once your places are confirmed, we will email you a password to buy the add-on (<span class="gold">£12</span>).</p>
+                    </li>
+                </ol>
+                <div class="feature_actions">
+                    <a class="button button_on_dark" href="https://docs.google.com/forms/d/e/1FAIpQLSfitWiADDpGDFyEFtJAm12Ydn3-oB1oM2A2cF4-g-4Jqo3J1w/viewform" target="_blank" rel="noopener">Register your team</a>
+                    <a class="button button_line show_when_tickets_available" href="https://studentsunionucl.org/whats-on/events-activities/international-undergraduate-surgical-conference-inugsc-2027-16th-edition" target="_blank" rel="noopener">Buy tickets</a>
+                    <p class="feature_note">Places are limited, so register early.</p>
+                </div>
+                <p class="feature_credit">Photo: @h.s1L at INUGSC 2026</p>
+            </section>
+
+            <section class="feature feature_hung band_navy" id="hackathon" aria-labelledby="hackathon_heading">
+                <svg class="feature_logo" viewBox="60 45 1280 960" role="img" aria-label="Dual Console logo: two robotic arms holding two interlocked gold rings">
+                    <g class="dc_rings"><path d="M578.0 902.8A323.2 119.1 9.17 0 1 762.1 700.2" /><path d="M826.7 715.6A323.2 119.1 9.17 0 1 668.7 925.5" /><path d="M507.9 664.0A264.0 132.1 65.89 1 1 822.3 914.1" /><path d="M794.6 966.9A264.0 132.1 65.89 0 1 519.1 718.9" /></g>
+                    <g class="dc_arm" id="dc_left">
+                        <path d="M70 50H210M100 50l10 35M180 50l-9 35" />
+                        <path class="dc_links" d="M137.3 120.2L211.700 404.200M157.800 114.200L233.200 399.700M263 437.500L467.800 541.700M255.500 450.500L463 556.500M505 570.300L580 610L642.500 614M580 610L618 659" />
+                        <circle cx="140" cy="90" r="30" /><circle cx="140" cy="90" r="11" />
+                        <circle class="dc_elbow" cx="230" cy="430" r="30" /><circle class="dc_elbow" cx="230" cy="430" r="11" />
+                        <circle class="dc_wrist" cx="485" cy="560" r="22" /><circle class="dc_wrist" cx="485" cy="560" r="8.500" />
+                    </g>
+                    <g class="dc_arm" id="dc_right" transform="matrix(-1 0 0 1 1400 0)">
+                        <path d="M70 50H210M100 50l10 35M180 50l-9 35" />
+                        <path class="dc_links" d="M137.3 120.2L211.700 404.200M157.800 114.200L233.200 399.700M263 437.500L467.800 541.700M255.500 450.500L463 556.500M505 570.300L580 610L642.500 614M580 610L618 659" />
+                        <circle cx="140" cy="90" r="30" /><circle cx="140" cy="90" r="11" />
+                        <circle class="dc_elbow" cx="230" cy="430" r="30" /><circle class="dc_elbow" cx="230" cy="430" r="11" />
+                        <circle class="dc_wrist" cx="485" cy="560" r="22" /><circle class="dc_wrist" cx="485" cy="560" r="8.500" />
+                    </g>
+                </svg>
+                <div class="feature_head reveal">
+                    <p class="feature_label">New for 2027</p>
+                    <h2 class="feature_heading" id="hackathon_heading">Dual Console</h2>
+                    <p class="feature_tagline">The robotic surgery hackathon</p>
+                    <p class="panel_sub">30–31 January 2027. Fully online, so you can join from anywhere.</p>
+                </div>
+                <div class="feature_intro reveal">
+                    <p>Dual Console is a two-day online hackathon at INUGSC 2027, named after the dual console used in robotic surgery training, where a trainee and a supervising surgeon each have their own. Teams build a working 3D simulator of a surgical robot in the browser, then hand it over for others to test.</p>
+                    <p class="feature_call">Could your code do surgery? Find out online at the <span class="gold">very first</span> Dual Console.</p>
+                </div>
+                <div class="live_keynotes reveal">
+                    <div class="live_faces"><img src="/img/people/muller.jpg" alt="" width="242" height="242" loading="lazy" /><img src="/img/people/giannou.jpg" alt="" width="242" height="242" loading="lazy" /><img src="/img/people/ashkan.jpg" alt="" width="242" height="242" loading="lazy" /><img src="/img/people/chand.jpg" alt="" width="242" height="242" loading="lazy" /></div>
+                    <div>
+                        <h3 class="feature_subheading">You still get the <span class="gold">keynotes</span>, live</h3>
+                        <p>All four INUGSC 2027 keynotes are streamed live to you, included with your online ticket along with your build credits. <a class="text_link" href="#speakers">Meet the speakers</a></p>
+                    </div>
+                </div>
+                <h3 class="feature_subheading path_heading">How it works</h3>
+                <ol class="path">
+                    <li>
+                        <p class="path_when">Day one</p>
+                        <h4 class="path_what">You build</h4>
+                        <p class="path_more">Your team builds a 3D surgical world: the anatomy, the instruments, and what happens when it goes wrong.</p>
+                    </li>
+                    <li>
+                        <p class="path_when">Day two</p>
+                        <h4 class="path_what">It gets tested</h4>
+                        <p class="path_more">Rival teams try to break it, then surgical trainees put it to the test.</p>
+                    </li>
+                    <li>
+                        <p class="path_when">Finally</p>
+                        <h4 class="path_what">The AI inspector</h4>
+                        <p class="path_more">An AI inspector checks each simulator against rules set by surgeons.</p>
+                    </li>
+                </ol>
+                <div class="notes reveal">
+                    <div>
+                        <h4>The team</h4>
+                        <p>Teams of 4 to 6. No team? Sign up solo or with a friend and we will find you one.</p>
+                    </div>
+                    <div>
+                        <h4>Who it’s for</h4>
+                        <p>Coders, engineers and designers of every level, beginners included. No medical knowledge needed.</p>
+                    </div>
+                    <div>
+                        <h4>Medics too</h4>
+                        <p>Medical students are welcome to join a team and bring the clinical side.</p>
+                    </div>
+                </div>
+                <div class="feature_actions">
+                    <a class="button button_on_dark show_when_tickets_available" href="https://studentsunionucl.org/whats-on/events-activities/international-undergraduate-surgical-conference-inugsc-2027-16th-edition" target="_blank" rel="noopener">Register for the hackathon</a>
+                    <a class="button button_line" href="https://docs.google.com/document/d/1jjTIYvXyYBShbeDKB9Lq1_NveZkA3LGU-yJ5cnqeuT0/edit?usp=sharing" target="_blank" rel="noopener">Hackathon information</a>
+                </div>
+                <p class="feature_caption">Buy the online ticket on the UCL Students’ Union page.</p>
+            </section>
+
+            <section class="text_band band_white" id="tickets" aria-labelledby="tickets_heading">
+                <div class="text_band_head reveal">
+                    <h2 class="panel_heading" id="tickets_heading">Your in-person ticket includes</h2>
+                </div>
+                <div class="text_band_body reveal">
+                    <ul class="ticket_list">
+                        <li>Four keynote speakers</li>
+                        <li>Hands-on surgical workshops in small groups, led by practising surgeons</li>
+                        <li>Breakfast, refreshments and a hot lunch on both days</li>
+                        <li>Free access to Behind the Knife’s Dominate Surgery course, worth $59</li>
+                        <li>Time to meet speakers, surgeons and students from around the world</li>
+                    </ul>
+                    <p class="panel_link"><a class="button button_on_light show_when_tickets_available" href="https://studentsunionucl.org/whats-on/events-activities/international-undergraduate-surgical-conference-inugsc-2027-16th-edition" target="_blank" rel="noopener">Buy tickets</a></p>
+                </div>
             </section>
 
             <section class="text_band band_light voices" id="voices" aria-labelledby="voices_heading">
@@ -441,7 +756,9 @@
                             <dt>LinkedIn</dt>
                             <dd><a href="https://www.linkedin.com/company/ucl-surg-soc/">UCL Surgical Society</a></dd>
                             <dt>Tickets</dt>
-                            <dd>On sale later in the year through the UCL Students' Union.</dd>
+                            <dd><a class="show_when_tickets_available" href="https://studentsunionucl.org/whats-on/events-activities/international-undergraduate-surgical-conference-inugsc-2027-16th-edition" target="_blank" rel="noopener">On sale now through the UCL Students’ Union.</a></dd>
+                            <dt>All links</dt>
+                            <dd><a href="https://linktr.ee/inugsc" target="_blank" rel="noopener">linktr.ee/inugsc</a></dd>
                         </dl>
                     </div>
                 </div>
@@ -462,12 +779,12 @@
             </ul>
         </footer>
 
-        <script src="/site.js?v=c579b6b4"></script>
+        <script src="/site.js?v=6ecfc515"></script>
         <script src="/generate_sponsors.js?v=80ce63c3"></script>
         <script src="/story.js?v=6665402f"></script>
         <script src="/check_for_tickets.js?v=1309b276"></script>
         <script src="/check_for_abstracts.js?v=c5214f64"></script>
         <script src="https://flackr.github.io/scroll-timeline/dist/scroll-timeline.js"></script>
-        <script src="/flyin.js?v=9d33ea52" defer></script>
+        <script src="/flyin.js?v=b966f7f3" defer></script>
     </body>
 </html>

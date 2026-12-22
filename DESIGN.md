@@ -167,7 +167,7 @@ components:
   site-header-condensed:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-dark}"
-    height: 3.75rem
+    height: 4.75rem
   lockup:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-dark}"
@@ -377,7 +377,7 @@ Navy and white do most of the work. The light blue-grey band carries practical i
 | Navy | `primary` | `#1d1d5f` | Header, split-section text panels, solid buttons on light surfaces, names and years on light surfaces |
 | Deep navy | `primary-deep` | `#0e0e33` | Cinematic bands: the first view, speakers and workshops, the numbers band, inner-page title bands |
 | Blue text | `secondary` | `#1d12b2` | Headings and short copy on light surfaces, lit countries on the delegate map |
-| Phoenix blue | `tertiary` | `#8fd0f5` | The accent. One phrase per section ("Coming soon.", "Submissions open soon."), on navy or deep navy only |
+| Phoenix blue | `tertiary` | `#8fd0f5` | The accent. One phrase per section ("New for 2027", "Submissions open soon."), on navy or deep navy only |
 | Page grey | `neutral` | `#f6f6f6` | The resting canvas, long reading, the footer |
 | Light blue-grey | `surface-band` | `#e1e8f0` | Date and venue, details, quotes, the row of year seals |
 | White | `surface-white` | `#ffffff` | The delegate map, speakers, the sponsor wall, form fields, the solid button on dark |
@@ -482,11 +482,11 @@ Every page hangs from two kinds of line.
 
 **Header**
 
-- The header is fixed to the top, solid navy and full width. On the left are the year seal and the three-line lockup "The International / Undergraduate Surgical / Conference, 2027". On the right are at most five text links in sentence case: Date and venue, About, Speakers and workshops, Abstract competition, Partner with us.
+- The header is fixed to the top and full width. It is always one solid colour: that of the section directly beneath it, with white text on the navies and navy text on the light bands. Over photographs it is deep navy. On the left are the year seal and the three-line lockup "The International / Undergraduate Surgical / Conference, 2027". On the right are nine text links in sentence case, in the order of the page (see Home page order). They tighten below 1640px and 1340px so they stay on one line.
 - Its side padding is the gutter, so the seal and the last link sit on the gutter lines. On phones the right padding is the gutter minus 0.6rem, because the menu's lines sit 0.6rem inside their button.
-- At the top of the page it is 7.5rem tall with a 5.5rem seal. Over the first 12rem of scrolling it condenses to 3.75rem with a 2.75rem seal and a 0.74rem lockup, so it stays present without taking the screen. The page starts below the full-size header.
+- At the top of the page it is 7.5rem tall with a 5.5rem seal. Over the first 12rem of scrolling it condenses to 4.75rem with a 2.75rem seal and a 0.74rem lockup, so it stays present without taking the screen. The page starts below the full-size header.
 - Nothing else goes in the header: no buttons, social icons, search or language switch.
-- Below 1000px it shows the seal, the lockup and a menu button (5rem tall, condensing to 3.5rem). The links fold down beneath it as a navy list divided by hairlines, and the button turns into a cross while the list is open.
+- Below 1261px it shows the seal, the lockup and a menu button (5.5rem tall, condensing to 4.25rem, below 1000px). The open list scrolls if it is taller than the screen. The links fold down beneath it as a navy list divided by hairlines, and the button turns into a cross while the list is open.
 
 **First view**
 
@@ -504,13 +504,17 @@ Every page hangs from two kinds of line.
 5. Story: the editions from 2011 to 2027
 6. Widening participation (a text band linking to `/wp/`)
 7. Delegates map, with the university belt
-8. Speakers and workshops
-9. Testimonials
-10. Abstract competition
-11. Partner with us, followed by previous sponsors
-12. Contact and footer
+8. Keynote speakers
+9. Workshops
+10. The Surgical Olympiad
+11. Dual Console, the hackathon
+12. What an in-person ticket includes
+13. Testimonials
+14. Abstract competition
+15. Partner with us, followed by previous sponsors
+16. Contact and footer
 
-The menu follows this order: About, Date and venue, Speakers and workshops, Abstract competition, Committee, Partner with us. Explain before impressing: the first two screens say what the conference is, and the set pieces come after.
+The menu follows this order: About, Date and venue, Speakers, Workshops, Surgical Olympiad, Hackathon, Abstract competition, Committee, Partner with us. Explain before impressing: the first two screens say what the conference is, and the set pieces come after.
 
 **Inner pages**
 
@@ -521,7 +525,7 @@ Pages such as Widening participation, past meetings, the gallery, the invitation
 The system is flat. Depth comes from four things only: a change of surface colour, photography, photographs drifting as you scroll, and the scrim.
 
 - Do not use `box-shadow`, `text-shadow`, the `drop-shadow()` filter, glows or `backdrop-filter`, anywhere.
-- The sticky header is solid navy. It is never translucent or blurred.
+- The sticky header is always solid. It is never translucent or blurred.
 - The only layers are the header over the page, the scrim over a photograph, and type over the scrim.
 
 ## Shapes
@@ -538,7 +542,7 @@ The system is flat. Depth comes from four things only: a change of surface colou
 
 **Header** (`site-header`, `lockup`)
 
-Navy, fixed, with the seal and lockup on the left and up to five links on the right. Links are white `nav` type; on hover they fade to 70% opacity over 0.2s. On inner pages, the current page's link carries a 1px underline.
+Navy, fixed, with the seal and lockup on the left and nine links on the right. Links are white `nav` type; on hover they fade to 70% opacity over 0.2s. On inner pages, the current page's link carries a 1px underline.
 
 **First view** (`hero`, `hero-eyebrow`, `hero-venue`, `hero-scrim`)
 
@@ -566,7 +570,7 @@ Use it when a section has no photograph. The heading and an optional subtitle si
 
 **Accent line and theme line** (`accent-line`, `theme-line`)
 
-The accent line is the one phrase per section set in `accent-italic` and phoenix blue on deep navy, such as "Coming soon.". Inside a navy split panel the same treatment drops to 1.5rem, as a subtitle under the heading ("Submissions open soon."). The theme line is the year's theme in the same style but in white, placed in the welcome band or under the first view. It appears only once the 2027 theme is confirmed.
+The accent line is the one phrase per section set in `accent-italic` and phoenix blue on deep navy, such as "New for 2027". Inside a navy split panel the same treatment drops to 1.5rem, as a subtitle under the heading ("Submissions open soon."). The theme line is the year's theme in the same style but in white, placed in the welcome band or under the first view. It appears only once the 2027 theme is confirmed.
 
 **Details list** (`details-term`, `details-value`)
 
@@ -602,9 +606,21 @@ These follow the IChO pattern: a 4:5 portrait beside the letter on desktop, with
 
 **Speakers and workshops** (`speaker-name`, `speaker-role`)
 
-- Entries sit in a grid on white: three across on desktop, two on tablets and one on phones. Each has a 4:5 rectangular portrait, the name in `title` navy, the role in `body-md` ink, and the talk or workshop title in `caption`.
-- Entries are separated by space, not boxes or borders.
-- Until they are confirmed, the section shows the cinematic "coming soon" state on deep navy: "Speakers" and "Workshops" side by side in `display-xl`, each over a one-line description in muted white and divided by a vertical hairline, with the accent line centred below. On phones the two stack, divided by a horizontal hairline.
+- Keynote speakers (`.keynotes`) sit two across on deep navy, with no card behind them. "Full bio" opens the biography underneath. Each round portrait has a ring of gold dots, and those flying in have a small plane on it.
+- Workshops (`.workshop_list`) are on navy. On wide screens the titles are on the left, and pointing at one shows its picture and description on the right. On phones each title opens in place with a tap. Pictures carry their credit.
+
+**Gold** (`.gold`)
+
+- Gold `#c9a54c` marks the one thing to notice in a line: a first, a price, a tagline. Only on navy or deep navy, never on white or light bands, where it is too faint.
+
+**Olympiad and hackathon** (`.feature`)
+
+- Label, large heading, gold italic tagline and subtitle, then the introduction beside a line in Libre Baskerville with a gold rule.
+- Anything in order sits on a dotted gold line with stops (`.path`). Practical points are plain text in three columns (`.notes`), with no lines or boxes.
+- What the Olympiad stations test is never described.
+- The Dual Console logo is drawn in the page as line art, in pale blue and gold.
+- One solid button, and one outlined button (`.button_line`) only beside a solid one.
+- Ticket links carry the class `show_when_tickets_available`, so `check_for_tickets.js` points them all at the link in `tickets.txt`.
 
 **Past meetings** (`timeline-year`, `timeline-entry`, `divider-light`)
 
@@ -681,7 +697,7 @@ Everything that moves on its own is tied to scrolling, using CSS scroll-driven a
 
 | Name | What moves | Timing |
 |---|---|---|
-| Header condense | The header shrinks from 7.5rem to 3.75rem, the seal from 5.5rem to 2.75rem and the lockup from 1rem to 0.74rem | The first 12rem of page scroll (`scroll(root)`, range `0 12rem`) |
+| Header condense | The header shrinks from 7.5rem to 4.75rem, the seal from 5.5rem to 2.75rem and the lockup from 1rem to 0.74rem | The first 12rem of page scroll (`scroll(root)`, range `0 12rem`) |
 | Reveal (`.reveal`) | Fades in and rises 3rem | From `entry 10%` to `cover 40%` |
 | Photo drift | The photograph moves from -10vh to +10vh inside its own section, so the frame never empties | The section's own view timeline |
 | First view | The image drifts down 12vh and scales from 1.06 to 1.12; the content lifts 4rem and fades | Image: `exit 0%` to `exit 100%`. Content: `exit 0%` to `exit 70%` |
@@ -724,7 +740,7 @@ Everything that moves on its own is tied to scrolling, using CSS scroll-driven a
 | Above 1340px | Full layout, 4rem gutter |
 | 1181 to 1340px | 3rem gutter. Header links step down to 1rem with tighter gaps |
 | 1001 to 1180px | 2.5rem gutter. Header links step down to 0.92rem and the lockup to 0.86rem |
-| 1000px and below | The header (5rem, condensing to 3.5rem) collapses to a menu. Split sections stack with the photo first at 40vh. Details lists fold to one column. Bands use `section-mobile` and `gutter-mobile`. The first view's actions stack. The numbers form a two-by-two grid, and year seals and sponsor logos sit three to a row |
+| 1000px and below | The header (5.5rem, condensing to 4.25rem) collapses to a menu. Split sections stack with the photo first at 40vh. Details lists fold to one column. Bands use `section-mobile` and `gutter-mobile`. The first view's actions stack. The numbers form a two-by-two grid, and year seals and sponsor logos sit three to a row |
 
 - Touch targets are at least 44px tall.
 - Display sizes scale with the `clamp()` values in Typography. Never set a fixed pixel size for display type.

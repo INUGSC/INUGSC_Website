@@ -420,6 +420,36 @@
         placeLabels(frameNow());
     }
 
+    // Opened at a link to a section (inugsc.org/#olympiad): go straight there, without the flight
+    // stopping the page on the way, and stay there while the page finishes loading, unless the
+    // visitor has already moved the page themselves
+    function openAtLink() {
+        const goTo = () => {
+            let target = null;
+            try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* not a section's name */ }
+            if (!target) return;
+            navUntil = performance.now() + 2500;
+            target.scrollIntoView({ behavior: "instant" });
+            lastY = window.scrollY;
+        };
+        window.addEventListener("hashchange", () => { navUntil = performance.now() + 2500; });
+        if (location.hash.length < 2) return;
+        let moved = false;
+        const move = () => { moved = true; };
+        ["wheel", "touchstart", "keydown", "pointerdown"].forEach(type => window.addEventListener(type, move, { once: true, passive: true }));
+        goTo();
+        // parts of the page above it can still change size (abstracts.txt, the sponsors' logos)
+        const settle = () => { if (!moved) goTo(); };
+        const watch = "ResizeObserver" in window ? new ResizeObserver(settle) : null;
+        if (watch) watch.observe(document.getElementById("main"));
+        const loaded = () => {
+            requestAnimationFrame(settle);
+            setTimeout(() => { if (watch) watch.disconnect(); }, 3000);
+        };
+        if (document.readyState === "complete") loaded();
+        else window.addEventListener("load", loaded, { once: true });
+    }
+
     function start() {
         // Keep the visitor's place if the page opened part-way down, at an anchor: the
         // section grows, so whatever was at the top of the window is put back there
@@ -429,6 +459,7 @@
         if (ref && window.scrollY > 0) window.scrollBy(0, ref.getBoundingClientRect().top - refTop);
         lastY = window.scrollY;
 
+        openAtLink();
         resize();
 
         video.addEventListener("playing", () => {

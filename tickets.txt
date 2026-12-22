@@ -1,4 +1,4 @@
-When tickets are available, update line 3 to "Tickets available: NO", and add the correct link.
+When tickets are available, update line 3 to "Tickets available: YES", and add the correct link.
 
-Tickets available: NO
-Ticket link: 
+Tickets available: YES
+Ticket link: https://studentsunionucl.org/whats-on/events-activities/international-undergraduate-surgical-conference-inugsc-2027-16th-edition

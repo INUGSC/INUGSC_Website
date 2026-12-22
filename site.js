@@ -27,6 +27,39 @@
     });
 })();
 
+// The header takes the colour of whichever section is directly beneath it, so it always reads as
+// part of the page. It changes at the moment that section's edge meets the header.
+(function () {
+    const header = document.querySelector(".site_header");
+    const theme = document.querySelector('meta[name="theme-color"]');
+    if (!header) return;
+    const bands = { band_navy: "navy", band_light: "light", band_white: "white" };
+    let waiting = false;
+
+    function match() {
+        waiting = false;
+        const y = Math.ceil(header.getBoundingClientRect().bottom) + 1;
+        const under = document.elementsFromPoint(2, y).map(e => e.closest("main > section")).find(Boolean);
+        if (!under) return;
+        const name = Object.keys(bands).find(band => under.classList.contains(band));
+        const band = name ? bands[name] : "deep";
+        if (header.dataset.band === band) return;
+        header.dataset.band = band;
+        if (theme) theme.content = { navy: "#1d1d5f", deep: "#0e0e33", light: "#e1e8f0", white: "#ffffff" }[band];
+    }
+
+    function ask() {
+        if (waiting) return;
+        waiting = true;
+        requestAnimationFrame(match);
+    }
+
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    window.addEventListener("load", ask);
+    match();
+})();
+
 // Delegate map: point at a lit country to name it. The nearest lit country to the
 // pointer wins, so small neighbours (the UK and Belgium, Italy and Malta) stay easy
 // to tell apart. On a phone, tap near a country; tap anywhere else to clear the label.
@@ -112,33 +145,52 @@
     });
 })();
 
-// "Coming soon." letters rise in one after another as the line arrives,
-// and replay if the visitor scrolls back up and down again.
+// Workshops: pointing at a title shows its picture and description beside the list. On phones and
+// tablets a tap opens it in place instead. Without this script every workshop is simply shown open.
 (function () {
-    let line = document.querySelector(".coming_soon_line");
-    if (!line || !("IntersectionObserver" in window)) return;
+    const list = document.querySelector(".workshop_list");
+    if (!list) return;
 
-    let text = line.textContent;
-    line.setAttribute("aria-label", text);
-    line.textContent = "";
-    [...text].forEach((character, i) => {
-        let span = document.createElement("span");
-        span.className = "coming_soon_char";
-        span.setAttribute("aria-hidden", "true");
-        span.style.setProperty("--i", i);
-        span.textContent = character == " " ? " " : character;
-        line.appendChild(span);
-    });
-    line.classList.add("letters_ready");
+    const wide = window.matchMedia("(min-width: 1001px)");
+    const workshops = [...list.querySelectorAll(".workshop")];
 
-    new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                line.classList.add("letters_in");
-            } else if (entry.boundingClientRect.top > 0) {
-                // only reset when it has dropped back below the screen
-                line.classList.remove("letters_in");
-            }
+    function set(workshop, open) {
+        workshop.classList.toggle("is_open", open);
+        workshop.querySelector("button").setAttribute("aria-expanded", open);
+    }
+
+    function choose(chosen) {
+        workshops.forEach(workshop => set(workshop, workshop === chosen));
+    }
+
+    // wide screens always show one; phones start with them all closed
+    function reset() {
+        choose(wide.matches ? workshops[workshops.length - 1] : null);
+    }
+
+    workshops.forEach(workshop => {
+        const button = workshop.querySelector("button");
+        button.addEventListener("pointerenter", event => {
+            if (wide.matches && event.pointerType === "mouse") choose(workshop);
         });
-    }, { threshold: 0.6 }).observe(line);
+        button.addEventListener("focus", () => {
+            if (wide.matches) choose(workshop);
+        });
+        button.addEventListener("click", () => {
+            if (wide.matches) choose(workshop);
+            else set(workshop, !workshop.classList.contains("is_open"));
+        });
+    });
+
+    wide.addEventListener("change", reset);
+    list.classList.add("workshops_ready");
+    reset();
 })();
+
+// Keynote speakers: "Full bio" opens the biography underneath
+document.querySelectorAll(".keynote").forEach(speaker => {
+    const button = speaker.querySelector(".keynote_flip");
+    button.addEventListener("click", () => {
+        button.setAttribute("aria-expanded", speaker.classList.toggle("is_flipped"));
+    });
+});
