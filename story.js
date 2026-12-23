@@ -20,7 +20,18 @@
     document.documentElement.classList.add("story_on");
     section.style.setProperty("--story-steps", String(count));
     // Load the panels' images up front once the story is in use, so none arrive late mid-wipe
-    section.querySelectorAll(".story_panel img").forEach(img => img.removeAttribute("loading"));
+    // (a screen and a half before it, so visitors who never get that far don't download them)
+    const loadImages = () => section.querySelectorAll(".story_panel img").forEach(img => img.removeAttribute("loading"));
+    if ("IntersectionObserver" in window) {
+        const watch = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            watch.disconnect();
+            loadImages();
+        }, { rootMargin: "150% 0px" });
+        watch.observe(section);
+    } else {
+        loadImages();
+    }
 
     const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
     const ease = t => t * t * (3 - 2 * t);

@@ -42,6 +42,7 @@
     --deep-navy: #0e0e33;
     --blue-text: #1d12b2;
     --accent: #8fd0f5;
+    --gold: #c9a54c;
     --page: #f6f6f6;
     --band: #e1e8f0;
     --white: #ffffff;
@@ -61,7 +62,7 @@
     --measure-centred: 44rem;
 
     --header-full: 7.5rem;
-    --header-compact: 3.75rem;
+    --header-compact: 4.75rem;
     --seal-full: 5.5rem;
     --seal-compact: 2.75rem;
 
@@ -201,6 +202,14 @@ a {
     transition: background-color 0.2s ease;
 }
 
+.button_on_dark:focus-visible {
+    outline-color: var(--white);
+}
+
+.button_on_light:focus-visible {
+    outline-color: var(--navy);
+}
+
 .button_on_dark {
     background: var(--white);
     color: var(--ink);
@@ -242,8 +251,24 @@ a {
     gap: 2rem;
     height: var(--header-full);
     padding: 0 var(--gutter);           /* the seal and the last link sit on the page's gutter lines */
-    background: var(--navy);
+    background: var(--deep-navy);
     color: var(--white);
+    transition: background-color 0.15s linear, color 0.15s linear;
+}
+
+/* The header is always the solid colour of the section directly beneath it (site.js sets data-band) */
+.site_header[data-band="navy"] {
+    background: var(--navy);
+}
+
+.site_header[data-band="light"] {
+    background: var(--band);
+    color: var(--navy);
+}
+
+.site_header[data-band="white"] {
+    background: var(--white);
+    color: var(--navy);
 }
 
 .site_brand {
@@ -404,6 +429,7 @@ main {
     font-family: var(--display);
     font-size: 1.15rem;
     font-style: italic;
+    line-height: 1.3;
     letter-spacing: 0.03em;
     color: rgba(255, 255, 255, 0.85);
 }
@@ -645,23 +671,24 @@ main {
     }
 }
 
-/* Shown if a visitor tries to scroll on while the flight holds the page */
-.flyin_hint {
+/* Shown while the flight holds the page (flyin.js) */
+.flyin_skip {
     position: absolute;
     top: 1.4rem;
-    left: var(--gutter);
+    right: var(--gutter);
     z-index: 2;
-    margin: 0;
-    color: #fff;
-    font-size: 0.9rem;
-    text-shadow: 0 0 2px rgba(0, 0, 0, 0.55), 0 1px 14px rgba(0, 0, 0, 0.6);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.4s ease;
+    padding: 0.95rem 1.4rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--deep-navy);
+    color: var(--white);
+    font: 600 1rem/1 var(--text);
+    cursor: pointer;
+    visibility: hidden;
 }
 
-.flyin_hinted .flyin_hint {
-    opacity: 0.85;
+.flyin_hold .flyin_skip {
+    visibility: visible;
 }
 
 .flyin_on .flyin_labels {
@@ -791,6 +818,14 @@ main {
     margin: 0 0 1rem;
     font-size: clamp(2rem, 3.1vw, 2.75rem);
     line-height: 1.15;
+}
+
+/* The reasons to come, and the ticket: the largest headings after the first view */
+#speakers_heading,
+#workshops_heading,
+#tickets_heading {
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    line-height: 1.1;
 }
 
 .panel_sub {
@@ -973,6 +1008,11 @@ main {
     margin-bottom: 0;
 }
 
+.text_band_head .panel_sub + p {
+    max-width: var(--measure-panel);
+    margin-top: 1rem;
+}
+
 /* the reading column starts on the same line as the photos in split sections */
 .text_band_body {
     max-width: calc(36rem + var(--gutter));
@@ -1114,6 +1154,20 @@ g.dotmap_country.is_active path.dotmap_hl {
     font-style: italic;
 }
 
+.belt_pause {
+    margin-left: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.7rem 0.5rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 600 1rem/1.2 var(--text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+}
+
 .belt_row {
     display: flex;
     width: max-content;
@@ -1125,7 +1179,8 @@ g.dotmap_country.is_active path.dotmap_hl {
 }
 
 /* pointing at the belt holds it still, so a name can be read */
-.belt:hover .belt_row {
+.belt:hover .belt_row,
+.belt_paused .belt_row {
     animation-play-state: paused;
 }
 
@@ -1211,63 +1266,749 @@ g.dotmap_country.is_active path.dotmap_hl {
     line-height: 1.4;
 }
 
-/* ---------- Speakers and workshops, coming soon ---------- */
+/* ---------- Gold: the one thing to notice in a line ---------- */
 
-.coming_soon {
-    padding: 18vh var(--gutter) 20vh;
-    text-align: center;
+.gold {
+    color: var(--gold);
 }
 
-.coming_soon_pair {
+/* ---------- Keynote speakers: two across. Each card turns over to the full biography ---------- */
+
+.keynotes {
+    padding: var(--section) var(--gutter);
+}
+
+.keynotes .panel_heading {
+    margin-bottom: 2.5rem;
+}
+
+.keynote_list {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    max-width: 72rem;
-    margin: 0 auto;
+    gap: 3.5rem 4rem;
+    align-items: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-.coming_soon_item {
-    padding: 0.5rem 2rem;
+.keynote_portrait {
+    position: relative;
+    width: 12.5rem;
+    height: 12.5rem;
 }
 
-.coming_soon_item + .coming_soon_item {
-    border-left: 1px solid var(--hairline-dark);
+/* the portraits are round inside a navy square, so the square is trimmed away */
+.keynote_portrait img {
+    position: absolute;
+    inset: 1.9rem;
+    width: calc(100% - 3.8rem);
+    height: calc(100% - 3.8rem);
+    clip-path: circle(46.5%);
 }
 
-.coming_soon_item h2 {
-    font-size: clamp(2.4rem, 5.4vw, 4.8rem);
-    line-height: 1.05;
+.ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
 }
 
-.coming_soon_item p {
-    margin-top: 1.1rem;
-    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+.ring_dots {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-dasharray: 0 1;
+}
+
+.ring_plane {
+    fill: var(--gold);
+}
+
+.keynote_from {
+    margin: 0 0 0.4rem;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.keynote_name {
+    font-size: clamp(1.5rem, 2vw, 1.85rem);
+    line-height: 1.2;
+}
+
+.keynote_role {
+    margin: 0.4rem 0 0;
     color: var(--on-dark-muted);
 }
 
-.coming_soon_line {
-    margin: 12vh 0 0;
+.keynote_feat {
+    margin: 0.9rem 0 0;
     font-family: var(--display);
-    font-size: clamp(2rem, 4.8vw, 3.8rem);
-    font-style: italic;
-    color: var(--accent);
+    font-size: 1.1rem;
+    line-height: 1.5;
 }
 
-/* "Coming soon." letters rise in one after another (site.js splits the line into letters) */
-.coming_soon_line.letters_ready .coming_soon_char {
+.keynote_flip {
+    margin: 0.8rem 0 0;
+    padding: 0.7rem 0;
+    border: 0;
+    background: none;
+    color: var(--white);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.keynote_flip::after {
+    content: "+";
     display: inline-block;
-    opacity: 0;
-    transform: translateY(0.45em);
-    filter: blur(8px);
-    transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
-                transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
-                filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-    transition-delay: calc(var(--i) * 60ms);
+    margin-left: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--gold);
+    transition: transform 0.35s ease;
 }
 
-.coming_soon_line.letters_in .coming_soon_char {
-    opacity: 1;
-    transform: none;
-    filter: none;
+.keynote_bio p {
+    margin: 0 0 0.75rem;
+}
+
+.keynote_bio p:last-child {
+    margin-bottom: 0;
+}
+
+/* the biography opens underneath */
+.keynote_front {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+}
+
+.keynotes_action {
+    margin-top: 3.5rem;
+}
+
+.keynote_back {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 0.45s;
+}
+
+.keynote_bio {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.keynote_bio .keynote_bio_name {
+    display: none;
+}
+
+.keynote_bio p:nth-child(2) {
+    padding-top: 0.75rem;
+}
+
+.is_flipped .keynote_back {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.is_flipped .keynote_flip::after {
+    transform: rotate(45deg);
+}
+
+/* ---------- Workshops: point at a title (or tap it) for its picture and description ---------- */
+
+.workshops {
+    padding: var(--section) var(--gutter);
+}
+
+.workshops_head {
+    margin-bottom: 2.75rem;
+}
+
+.workshops_head .panel_sub {
+    max-width: 40rem;
+}
+
+.workshop_list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.workshop_title {
+    margin: 0;
+    font-size: clamp(1.15rem, 1.65vw, 1.5rem);
+    line-height: 1.35;
+}
+
+.workshop_title button {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    width: 100%;
+    padding: 1.15rem 0;
+    border: 0;
+    border-top: 1px solid var(--hairline-dark);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.workshop_number {
+    font-family: var(--text);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--on-dark-muted);
+}
+
+.workshop_picture {
+    margin: 0 0 1.4rem;
+}
+
+.workshop_picture img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.workshop_picture figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--on-dark-muted);
+}
+
+.workshop_picture a {
+    color: inherit;
+}
+
+.workshop_inner > p {
+    margin: 0;
+}
+
+.workshops_end {
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--hairline-dark);
+    color: var(--on-dark-muted);
+}
+
+/* wide screens: titles on the left, the chosen workshop on the right */
+@media (min-width: 1001px) {
+    .workshops_ready {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 33rem);   /* the pictures are 33rem wide */
+        grid-template-rows: repeat(8, auto) 1fr;   /* one row a workshop, then the last line */
+        column-gap: 5rem;
+    }
+
+    .workshops_ready .workshop {
+        display: contents;
+    }
+
+    .workshops_ready .workshop_title,
+    .workshops_ready .workshops_end {
+        grid-column: 1;
+    }
+
+    .workshops_ready .workshop_panel {
+        grid-column: 2;
+        grid-row: 1 / span 9;
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    .workshops_ready .workshop_picture img {
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+
+    .workshops_ready .is_open .workshop_panel {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .workshops_ready .is_open .workshop_title button {
+        color: var(--gold);
+        border-top-color: var(--gold);
+    }
+}
+
+/* phones and tablets: each title opens in place */
+@media (max-width: 1000px) {
+    .workshop_title button::after {
+        content: "+";
+        margin-left: 1rem;
+        font-family: var(--text);
+        font-size: 1.6rem;
+        font-weight: 300;
+        line-height: 1;
+        color: var(--gold);
+        transition: transform 0.35s ease;
+    }
+
+    .workshops_ready .is_open button::after {
+        transform: rotate(45deg);
+    }
+
+    .workshops_ready .workshop_panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        visibility: hidden;
+        transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 0.45s;
+    }
+
+    .workshops_ready .is_open .workshop_panel {
+        grid-template-rows: 1fr;
+        visibility: visible;
+        transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .workshop_inner {
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .workshop_inner > p {
+        padding-bottom: 1.75rem;
+    }
+}
+
+/* ---------- The Surgical Olympiad and Dual Console ---------- */
+
+.feature {
+    position: relative;
+    overflow-x: clip;
+    padding: var(--section) var(--gutter);
+}
+
+.feature > * {
+    position: relative;
+}
+
+.feature_label {
+    margin: 0 0 0.9rem;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.feature_heading {
+    margin: 0;
+    font-size: clamp(2rem, 3.1vw, 2.75rem);
+    line-height: 1.15;
+}
+
+.feature_tagline {
+    margin: 0.8rem 0 0;
+    font-family: var(--display);
+    font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.feature_head {
+    max-width: 44rem;
+}
+
+.feature_head .panel_sub {
+    max-width: 27rem;
+    margin-top: 0.8rem;
+}
+
+/* one line of the section's text, set large */
+.feature_call {
+    margin: 2rem 0 0;
+    font-family: var(--display);
+    font-size: clamp(1.25rem, 1.75vw, 1.55rem);
+    line-height: 1.45;
+}
+
+/* The Olympiad opens like the split sections: a photograph on the left, running off the page,
+   with the introduction beside it. Two more parts follow, each on its own colour: the day on
+   light blue-grey, then how to enter on deep navy. */
+.olympiad {
+    padding: 0;
+}
+
+.olympiad_open {
+    display: grid;
+    grid-template-columns: 44fr 56fr;
+}
+
+.olympiad_photo {
+    position: relative;
+    min-height: 44rem;
+    margin: 0;
+}
+
+.olympiad_photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+}
+
+.olympiad_photo figcaption {
+    position: absolute;
+    left: 1.4rem;
+    bottom: 1.4rem;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.9rem;
+    background: var(--deep-navy);
+}
+
+.olympiad_text {
+    align-self: center;
+    max-width: calc(36rem + 2 * var(--gutter));
+    padding: var(--section) var(--gutter);
+}
+
+.olympiad_text .panel_sub {
+    max-width: 30rem;
+    margin-top: 0.8rem;
+}
+
+.olympiad_jump {
+    margin: 2rem 0 0;
+}
+
+.olympiad_day {
+    display: grid;
+    grid-template-columns: 44fr 56fr;
+    padding: var(--section) 0;
+}
+
+.olympiad_day > * {
+    padding: 0 var(--gutter);
+}
+
+.olympiad_day p {
+    max-width: 30rem;
+    margin: 0.9rem 0 0;
+}
+
+.day_heading {
+    margin: 0.35rem 0 1.1rem;
+    font-weight: 600;
+}
+
+.day_plan {
+    max-width: 38rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.day_plan li {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    align-items: baseline;
+    padding: 1.05rem 0;
+    border-top: 1px solid var(--hairline-light);
+}
+
+.day_plan .day_stations {
+    font-family: var(--display);
+    font-size: 1.3rem;
+    line-height: 1.4;
+}
+
+.day_time {
+    font-family: var(--text);
+    font-size: 1.05rem;
+}
+
+.day_stations .day_time {
+    font-weight: 600;
+}
+
+.olympiad_enter {
+    padding: var(--section) var(--gutter);
+}
+
+/* the two parts have headings of their own, a step above other subheadings */
+.olympiad .feature_subheading {
+    font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+}
+
+/* A dotted gold line with a stop for each part, echoing the speakers' rings */
+.path {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 3rem;
+    margin: 2.25rem 0 0;
+    padding: 2.4rem 0 0;
+    list-style: none;
+}
+
+.path::before {
+    content: "";
+    position: absolute;
+    top: 0.3rem;
+    right: calc(-1 * var(--gutter));
+    left: 0.35rem;
+    height: 0.2rem;
+    background: radial-gradient(circle, var(--gold) 0.07rem, transparent 0.09rem) 0 50% / 0.7rem 100% repeat-x;
+}
+
+.path li {
+    position: relative;
+}
+
+.path li::before {
+    content: "";
+    position: absolute;
+    top: -2.4rem;
+    left: 0;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--gold);
+}
+
+.path_when {
+    margin: 0;
+    color: var(--on-dark-muted);
+}
+
+.path_what {
+    margin: 0.2rem 0 0;
+    font-family: var(--display);
+    font-size: clamp(1.3rem, 1.9vw, 1.7rem);
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.path_more {
+    max-width: 22rem;
+    margin: 0.6rem 0 0;
+}
+
+.feature .path_heading {
+    margin-top: 4rem;
+}
+
+/* what goes with the hackathon: the live keynotes beside the practical points */
+.hackathon_intro {
+    max-width: 38rem;
+    margin: 2rem 0 0;
+}
+
+.hackathon_join {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 5rem;
+}
+
+.hackathon_join .details_list {
+    align-content: start;
+    margin: 0.4rem 0 0;
+}
+
+.live_faces {
+    display: flex;
+    margin-bottom: 1.4rem;
+}
+
+.live_faces img {
+    width: 6rem;
+    height: 6rem;
+    clip-path: circle(46.5%);
+}
+
+.live_faces img + img {
+    margin-left: -1rem;
+}
+
+.live_keynotes p {
+    max-width: 34rem;
+    margin: 0.7rem 0 0;
+}
+
+.hackathon_call {
+    margin-top: 4.5rem;
+}
+
+.feature_subheading {
+    margin: 0;
+    font-size: clamp(1.4rem, 2vw, 1.75rem);
+    line-height: 1.3;
+}
+
+.feature_steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 4rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.feature_steps li {
+    counter-increment: step;
+}
+
+.feature_steps li::before {
+    content: counter(step);
+    font-family: var(--display);
+    font-size: 2.2rem;
+    line-height: 1.2;
+}
+
+.feature_steps h4 {
+    margin: 0.5rem 0 0;
+    font-family: var(--display);
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.35;
+}
+
+.feature_steps p {
+    margin: 0.5rem 0 0;
+}
+
+/* each step carries its own action */
+.feature_steps .step_action {
+    margin-top: 1.4rem;
+}
+
+.feature_actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* a second action beside the solid button */
+.button_line {
+    border: 1px solid currentColor;
+    padding: calc(0.95rem - 1px) calc(1.6rem - 1px);
+    color: inherit;
+}
+
+.button_line:hover {
+    border-color: var(--gold);
+    background: none;
+    color: var(--gold);
+}
+
+.feature_caption {
+    max-width: 44rem;
+    margin: 1.1rem 0 0;
+    font-size: 1rem;
+    color: var(--on-dark-muted);
+}
+
+/* the logo's arms hang from the top edge of the band */
+.feature .feature_logo {
+    position: absolute;
+    top: 0;
+    right: var(--gutter);
+    width: min(38vw, 34rem);
+    height: auto;
+    overflow: visible;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dc_rings {
+    stroke: var(--gold);
+    stroke-width: 17;
+    stroke-linecap: butt;
+}
+
+.dc_arm {
+    stroke: #c0d4ee;
+    stroke-width: 7;
+}
+
+.feature_hung .feature_head {
+    padding-top: 6rem;
+}
+
+/* ---------- Tickets: the two kinds side by side, the in-person one wider ---------- */
+
+.tickets {
+    padding: var(--section) var(--gutter);
+}
+
+.ticket_kinds {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    margin-top: 2.5rem;
+}
+
+.ticket_kind:first-child {
+    padding-right: 4rem;
+}
+
+.ticket_kind + .ticket_kind {
+    padding-left: 4rem;
+    border-left: 1px solid var(--hairline-light);
+}
+
+.ticket_name {
+    font-size: 1.5rem;
+    line-height: 1.3;
+}
+
+.ticket_price {
+    margin: 0.6rem 0 0;
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+    line-height: 1.15;
+    color: var(--navy);
+}
+
+.ticket_note {
+    margin: 0.3rem 0 0;
+}
+
+.ticket_intro {
+    margin: 2rem 0 0.4rem;
+    font-weight: 600;
+}
+
+.ticket_buy {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 38rem);
+    gap: 1.25rem 2rem;
+    align-items: center;
+    margin-top: 3rem;
+}
+
+.ticket_buy p {
+    margin: 0;
+}
+
+.ticket_list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ticket_list li {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--hairline-light);
+}
+
+.ticket_list li:last-child {
+    border-bottom: 0;
 }
 
 /* ---------- Previous sponsors ---------- */
@@ -1386,7 +2127,7 @@ g.dotmap_country.is_active path.dotmap_hl {
     opacity: 0.75;
 }
 
-.site_nav a[aria-current="page"] {
+.site_nav a[aria-current] {
     border-bottom: 1px solid currentColor;
     padding-bottom: 2px;
 }
@@ -1435,7 +2176,7 @@ g.dotmap_country.is_active path.dotmap_hl {
 .reveal {
     animation: reveal linear both;
     animation-timeline: view();
-    animation-range: entry 10% cover 40%;
+    animation-range: entry 0rem entry 14rem;
 }
 
 @keyframes reveal {
@@ -1450,23 +2191,43 @@ g.dotmap_country.is_active path.dotmap_hl {
     }
 }
 
-/* ---------- Laptops: a narrower gutter, and the header kept on one line ---------- */
+/* ---------- Laptops: a narrower gutter, and the header's nine links kept on one line ---------- */
+
+@media (min-width: 1261px) and (max-width: 1640px) {
+    .site_header {
+        gap: 1.25rem;
+    }
+
+    .site_nav ul {
+        gap: 1.15rem;
+    }
+
+    .site_nav a {
+        font-size: 0.95rem;
+    }
+
+    .site_lockup {
+        font-size: 0.86rem;
+    }
+}
+
+@media (min-width: 1261px) and (max-width: 1340px) {
+    .site_nav ul {
+        gap: 0.9rem;
+    }
+
+    .site_nav a {
+        font-size: 0.9rem;
+    }
+
+    .site_lockup {
+        font-size: 0.8rem;
+    }
+}
 
 @media (min-width: 1001px) and (max-width: 1340px) {
     :root {
         --gutter: 3rem;
-    }
-
-    .site_header {
-        gap: 1.5rem;
-    }
-
-    .site_nav ul {
-        gap: 1.4rem;
-    }
-
-    .site_nav a {
-        font-size: 1rem;
     }
 }
 
@@ -1474,51 +2235,14 @@ g.dotmap_country.is_active path.dotmap_hl {
     :root {
         --gutter: 2.5rem;
     }
-
-    .site_nav ul {
-        gap: 0.8rem;
-    }
-
-    .site_nav a {
-        font-size: 0.86rem;
-    }
-
-    .site_lockup {
-        font-size: 0.86rem;
-    }
 }
 
-/* ---------- Tablets and phones ---------- */
+/* ---------- The menu button: below 1261px the links no longer fit on one line ---------- */
 
-@media (max-width: 1000px) {
-    :root {
-        --gutter: 1.5rem;
-        --section: 3.5rem;
-        --header-full: 5rem;
-        --header-compact: 3.5rem;
-        --seal-full: 3.5rem;
-        --seal-compact: 2.25rem;
-    }
-
+@media (max-width: 1260px) {
     /* the menu lines sit 0.6rem inside their button, so the button reaches past the gutter by that much */
     .site_header {
-        gap: 1rem;
-        padding: 0 calc(var(--gutter) - 0.6rem) 0 var(--gutter);
-    }
-
-    .site_brand {
-        gap: 0.8rem;
-    }
-
-    .site_lockup {
-        font-size: 0.74rem;
-        letter-spacing: 0.05em;
-    }
-
-    @keyframes lockup-condense {
-        to {
-            font-size: 0.66rem;
-        }
+        padding-right: calc(var(--gutter) - 0.6rem);
     }
 
     .site_menu_button {
@@ -1530,8 +2254,8 @@ g.dotmap_country.is_active path.dotmap_hl {
         padding: 0;
         border: 0;
         background: none;
-        color: var(--white);
         cursor: pointer;
+        color: inherit;
     }
 
     .menu_lines,
@@ -1584,25 +2308,69 @@ g.dotmap_country.is_active path.dotmap_hl {
         max-height: 0;
         overflow: hidden;
         margin: 0;
-        background: var(--navy);
-        transition: max-height 0.3s ease;
+        background: inherit;
+        visibility: hidden;                 /* closed, its links are out of the tab order too */
+        transition: max-height 0.3s ease, visibility 0s 0.3s;
     }
 
     .menu_open .site_nav {
-        max-height: 24rem;
+        max-height: calc(100svh - var(--header-full));
+        overflow-y: auto;
+        visibility: visible;
+        transition: max-height 0.3s ease;
+        border-bottom: 1px solid color-mix(in srgb, currentColor 24%, transparent);
     }
 
     .site_nav ul {
         flex-direction: column;
         gap: 0;
-        padding: 0 1rem 1rem;
+        padding: 0 var(--gutter) 1rem;
     }
 
     .site_nav a {
         display: block;
         padding: 0.9rem 0;
-        border-top: 1px solid var(--hairline-dark);
+        border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent);
         font-size: 1.1rem;
+    }
+
+    .site_nav a[aria-current] {
+        border-bottom: 0;
+        padding-bottom: 0.9rem;
+        font-weight: 500;
+    }
+}
+
+/* ---------- Tablets and phones ---------- */
+
+@media (max-width: 1000px) {
+    :root {
+        --gutter: 1.5rem;
+        --section: 3.5rem;
+        --header-full: 5.5rem;
+        --header-compact: 4.25rem;
+        --seal-full: 3.5rem;
+        --seal-compact: 2.25rem;
+    }
+
+    .site_header {
+        gap: 1rem;
+        padding: 0 calc(var(--gutter) - 0.6rem) 0 var(--gutter);
+    }
+
+    .site_brand {
+        gap: 0.8rem;
+    }
+
+    .site_lockup {
+        font-size: 0.74rem;
+        letter-spacing: 0.05em;
+    }
+
+    @keyframes lockup-condense {
+        to {
+            font-size: 0.66rem;
+        }
     }
 
     .first_view {
@@ -1755,25 +2523,189 @@ g.dotmap_country.is_active path.dotmap_hl {
         stroke-width: 5;
     }
 
-    .coming_soon {
-        padding: 14vh var(--gutter) 16vh;
+    .keynotes .panel_heading {
+        margin-bottom: 2rem;
     }
 
-    .coming_soon_pair {
+    .keynote_list {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .keynote_portrait {
+        width: 11rem;
+        height: 11rem;
+        margin-left: -1rem;             /* so the ring lines up with the text */
+    }
+
+    .keynote_portrait img {
+        inset: 1.7rem;
+        width: calc(100% - 3.4rem);
+        height: calc(100% - 3.4rem);
+    }
+
+    .keynote_front {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .keynotes_action {
+        margin-top: 2.5rem;
+    }
+
+    .workshops {
+        padding: 4rem var(--gutter);
+    }
+
+    .workshops_head {
+        margin-bottom: 1.75rem;
+    }
+
+    .feature {
+        padding: 4rem var(--gutter);
+    }
+
+    .olympiad {
+        padding: 0;
+    }
+
+    .olympiad_open,
+    .olympiad_day,
+    .hackathon_join {
         grid-template-columns: 1fr;
     }
 
-    .coming_soon_item {
-        padding: 2.5rem 0;
+    .olympiad_photo {
+        height: 62vw;
+        min-height: 0;
+        max-height: 60svh;
     }
 
-    .coming_soon_item + .coming_soon_item {
+    .olympiad_photo figcaption {
+        left: 0.75rem;
+        bottom: 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .olympiad_text {
+        max-width: none;
+        padding: 2.5rem var(--gutter) 4rem;
+    }
+
+    .olympiad_day {
+        row-gap: 2.25rem;
+        padding: 4rem 0;
+    }
+
+    .day_plan li {
+        grid-template-columns: 7.5rem minmax(0, 1fr);
+    }
+
+    .day_plan .day_stations {
+        font-size: 1.15rem;
+    }
+
+    .olympiad_enter {
+        padding: 4rem var(--gutter);
+    }
+
+    .hackathon_join {
+        gap: 2.5rem;
+        margin-top: 3.5rem;
+    }
+
+    .hackathon_call {
+        margin-top: 3rem;
+    }
+
+    .ticket_kinds {
+        grid-template-columns: 1fr;
+        margin-top: 1.5rem;
+    }
+
+    .ticket_kind:first-child {
+        padding-right: 0;
+    }
+
+    .ticket_kind + .ticket_kind {
+        margin-top: 2rem;
+        padding: 2rem 0 0;
+        border-top: 1px solid var(--hairline-light);
         border-left: 0;
-        border-top: 1px solid var(--hairline-dark);
     }
 
-    .coming_soon_line {
-        margin-top: 6vh;
+    .ticket_intro {
+        margin-top: 1.4rem;
+    }
+
+    .ticket_buy {
+        grid-template-columns: 1fr;
+        justify-items: start;
+        margin-top: 2rem;
+    }
+
+    .feature .feature_logo {
+        position: static;
+        display: block;
+        width: 15rem;
+        margin: -4rem 0 2.25rem;
+    }
+
+    .feature_hung .feature_head {
+        padding-top: 0;
+    }
+
+    .feature_steps {
+        grid-template-columns: 1fr;
+    }
+
+    .path {
+        grid-template-columns: 1fr;
+        row-gap: 1.75rem;
+        padding: 0 0 0 2rem;
+    }
+
+    .path::before {
+        top: 0.7rem;
+        right: auto;
+        bottom: 1rem;
+        left: 0.3rem;
+        width: 0.2rem;
+        height: auto;
+        background: radial-gradient(circle, var(--gold) 0.07rem, transparent 0.09rem) 50% 0 / 100% 0.7rem repeat-y;
+        animation: none;
+    }
+
+    .path li::before {
+        top: 0.4rem;
+        left: -2rem;
+    }
+
+    .feature .path_heading {
+        margin-top: 3rem;
+    }
+
+    .live_faces img {
+        width: 4.75rem;
+        height: 4.75rem;
+    }
+
+    .feature_steps {
+        row-gap: 2.25rem;
+    }
+
+    .feature_steps li {
+        display: grid;
+        grid-template-columns: 2.75rem minmax(0, 1fr);
+    }
+
+    .feature_steps li::before {
+        grid-row: 1 / span 3;
+        line-height: 1;
+    }
+
+    .feature_steps h4 {
+        margin-top: 0.35rem;
     }
 
     .sponsors {
@@ -1825,11 +2757,6 @@ g.dotmap_country.is_active path.dotmap_hl {
         font-size: 1.3rem;
     }
 
-    .site_nav a[aria-current="page"] {
-        border-bottom: 0;
-        padding-bottom: 0.9rem;
-        font-weight: 500;
-    }
 }
 
 @media (max-width: 640px) {
@@ -2154,9 +3081,8 @@ g.dotmap_country.is_active path.dotmap_hl {
         grid-template-rows: 32% minmax(0, 1fr);
     }
 
-    .story_on .story_heading,
-    .story_on .story_numbers {
-        display: none;
+    .story_on .story_heading {
+        font-size: 1.1rem;
     }
 
     .story_on .story_panels {
@@ -2268,19 +3194,24 @@ g.dotmap_country.is_active path.dotmap_hl {
         display: none;
     }
 
-    .coming_soon_line.letters_ready .coming_soon_char {
-        opacity: 1;
-        transform: none;
-        filter: none;
-        transition: none;
-    }
-
     .menu_lines,
     .menu_lines::before,
     .menu_lines::after,
     .site_nav,
     .map_label,
     path.dotmap_hl {
+        transition: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site_header,
+    .keynote_back,
+    .is_flipped .keynote_back,
+    .keynote_flip::after,
+    .workshops_ready .workshop_panel,
+    .workshops_ready .is_open .workshop_panel,
+    .workshop_title button::after {
         transition: none;
     }
 }

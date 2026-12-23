@@ -167,7 +167,7 @@ components:
   site-header-condensed:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-dark}"
-    height: 3.75rem
+    height: 4.75rem
   lockup:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-dark}"
@@ -377,7 +377,7 @@ Navy and white do most of the work. The light blue-grey band carries practical i
 | Navy | `primary` | `#1d1d5f` | Header, split-section text panels, solid buttons on light surfaces, names and years on light surfaces |
 | Deep navy | `primary-deep` | `#0e0e33` | Cinematic bands: the first view, speakers and workshops, the numbers band, inner-page title bands |
 | Blue text | `secondary` | `#1d12b2` | Headings and short copy on light surfaces, lit countries on the delegate map |
-| Phoenix blue | `tertiary` | `#8fd0f5` | The accent. One phrase per section ("Coming soon.", "Submissions open soon."), on navy or deep navy only |
+| Phoenix blue | `tertiary` | `#8fd0f5` | The accent. One phrase per section ("New for 2027", "Submissions open soon."), on navy or deep navy only |
 | Page grey | `neutral` | `#f6f6f6` | The resting canvas, long reading, the footer |
 | Light blue-grey | `surface-band` | `#e1e8f0` | Date and venue, details, quotes, the row of year seals |
 | White | `surface-white` | `#ffffff` | The delegate map, speakers, the sponsor wall, form fields, the solid button on dark |
@@ -482,11 +482,11 @@ Every page hangs from two kinds of line.
 
 **Header**
 
-- The header is fixed to the top, solid navy and full width. On the left are the year seal and the three-line lockup "The International / Undergraduate Surgical / Conference, 2027". On the right are at most five text links in sentence case: Date and venue, About, Speakers and workshops, Abstract competition, Partner with us.
+- The header is fixed to the top and full width. It is always one solid colour: that of the section directly beneath it, with white text on the navies and navy text on the light bands. Over photographs it is deep navy. On the left are the year seal and the three-line lockup "The International / Undergraduate Surgical / Conference, 2027". On the right are nine text links in sentence case, in the order of the page (see Home page order). They tighten below 1640px and 1340px so they stay on one line.
 - Its side padding is the gutter, so the seal and the last link sit on the gutter lines. On phones the right padding is the gutter minus 0.6rem, because the menu's lines sit 0.6rem inside their button.
-- At the top of the page it is 7.5rem tall with a 5.5rem seal. Over the first 12rem of scrolling it condenses to 3.75rem with a 2.75rem seal and a 0.74rem lockup, so it stays present without taking the screen. The page starts below the full-size header.
+- At the top of the page it is 7.5rem tall with a 5.5rem seal. Over the first 12rem of scrolling it condenses to 4.75rem with a 2.75rem seal and a 0.74rem lockup, so it stays present without taking the screen. The page starts below the full-size header.
 - Nothing else goes in the header: no buttons, social icons, search or language switch.
-- Below 1000px it shows the seal, the lockup and a menu button (5rem tall, condensing to 3.5rem). The links fold down beneath it as a navy list divided by hairlines, and the button turns into a cross while the list is open.
+- Below 1261px it shows the seal, the lockup and a menu button (5.5rem tall, condensing to 4.25rem, below 1000px). The open list scrolls if it is taller than the screen. The links fold down beneath it as a navy list divided by hairlines, and the button turns into a cross while the list is open.
 
 **First view**
 
@@ -501,16 +501,20 @@ Every page hangs from two kinds of line.
 2. About: what happens over the two days (talks, workshops, research, who it's for) and the endorsements, beside a workshop photo
 3. The venue: the fly-in from space to Marshgate (see Motion), which Date and venue then slides up over
 4. Date and venue, with the map
-5. Story: the editions from 2011 to 2027
-6. Widening participation (a text band linking to `/wp/`)
-7. Delegates map, with the university belt
-8. Speakers and workshops
-9. Testimonials
-10. Abstract competition
-11. Partner with us, followed by previous sponsors
-12. Contact and footer
+5. Keynote speakers, ending with a "Buy tickets" button
+6. Workshops
+7. Tickets: in person and online, with prices, what each includes and how to log in
+8. The Surgical Olympiad
+9. Dual Console, the hackathon
+10. Testimonials
+11. Story: the editions from 2011 to 2027
+12. Delegates map, with the university belt
+13. Widening participation (a text band linking to `/wp/`)
+14. Abstract competition
+15. Partner with us, followed by previous sponsors
+16. Contact and footer
 
-The menu follows this order: About, Date and venue, Speakers and workshops, Abstract competition, Committee, Partner with us. Explain before impressing: the first two screens say what the conference is, and the set pieces come after.
+The menu follows this order: About, Date and venue, Speakers, Workshops, Tickets, Surgical Olympiad, Hackathon, Committee, Partner with us. The link to the section on screen is underlined. The reasons to come and the ticket sit before the side events and the history: the in-person ticket comes first.
 
 **Inner pages**
 
@@ -521,7 +525,7 @@ Pages such as Widening participation, past meetings, the gallery, the invitation
 The system is flat. Depth comes from four things only: a change of surface colour, photography, photographs drifting as you scroll, and the scrim.
 
 - Do not use `box-shadow`, `text-shadow`, the `drop-shadow()` filter, glows or `backdrop-filter`, anywhere.
-- The sticky header is solid navy. It is never translucent or blurred.
+- The sticky header is always solid. It is never translucent or blurred.
 - The only layers are the header over the page, the scrim over a photograph, and type over the scrim.
 
 ## Shapes
@@ -538,7 +542,7 @@ The system is flat. Depth comes from four things only: a change of surface colou
 
 **Header** (`site-header`, `lockup`)
 
-Navy, fixed, with the seal and lockup on the left and up to five links on the right. Links are white `nav` type; on hover they fade to 70% opacity over 0.2s. On inner pages, the current page's link carries a 1px underline.
+Navy, fixed, with the seal and lockup on the left and nine links on the right. Links are white `nav` type; on hover they fade to 70% opacity over 0.2s. On inner pages, the current page's link carries a 1px underline.
 
 **First view** (`hero`, `hero-eyebrow`, `hero-venue`, `hero-scrim`)
 
@@ -566,7 +570,7 @@ Use it when a section has no photograph. The heading and an optional subtitle si
 
 **Accent line and theme line** (`accent-line`, `theme-line`)
 
-The accent line is the one phrase per section set in `accent-italic` and phoenix blue on deep navy, such as "Coming soon.". Inside a navy split panel the same treatment drops to 1.5rem, as a subtitle under the heading ("Submissions open soon."). The theme line is the year's theme in the same style but in white, placed in the welcome band or under the first view. It appears only once the 2027 theme is confirmed.
+The accent line is the one phrase per section set in `accent-italic` and phoenix blue on deep navy, such as "New for 2027". Inside a navy split panel the same treatment drops to 1.5rem, as a subtitle under the heading ("Submissions open soon."). The theme line is the year's theme in the same style but in white, placed in the welcome band or under the first view. It appears only once the 2027 theme is confirmed.
 
 **Details list** (`details-term`, `details-value`)
 
@@ -602,9 +606,27 @@ These follow the IChO pattern: a 4:5 portrait beside the letter on desktop, with
 
 **Speakers and workshops** (`speaker-name`, `speaker-role`)
 
-- Entries sit in a grid on white: three across on desktop, two on tablets and one on phones. Each has a 4:5 rectangular portrait, the name in `title` navy, the role in `body-md` ink, and the talk or workshop title in `caption`.
-- Entries are separated by space, not boxes or borders.
-- Until they are confirmed, the section shows the cinematic "coming soon" state on deep navy: "Speakers" and "Workshops" side by side in `display-xl`, each over a one-line description in muted white and divided by a vertical hairline, with the accent line centred below. On phones the two stack, divided by a horizontal hairline.
+- Keynote speakers (`.keynotes`) sit two across on deep navy, with no card behind them. "Full bio" opens the biography underneath. Each round portrait has a ring of gold dots, and those flying in have a small plane on it. On wide screens the portrait sits beside the text.
+- Workshops (`.workshop_list`) are on navy. On wide screens the titles are on the left, and pointing at one shows its picture and description on the right. On phones each title opens in place with a tap. The first workshop starts open. Major trauma, Stryker and VB Spine always come first, in that order. Pictures carry their credit.
+
+**Gold** (`.gold`)
+
+- Gold `#c9a54c` marks the one thing to notice: at most two phrases in a section, besides the speakers' rings and lines. It never marks words inside a paragraph, where it looks like a link. Only on navy or deep navy, never on white or light bands, where it is too faint.
+
+**Olympiad and hackathon** (`.feature`)
+
+- Their headings are `headline-md`, smaller than those of Speakers, Workshops and Tickets (up to 3.6rem), because they are side events.
+- Each has its own layout. The Olympiad is three parts, each on its own solid colour so they read separately: what it is, beside a photograph running off the left edge (deep navy); the Saturday, with its times (light blue-grey); and the entry steps, each with its own action (deep navy). Dual Console opens with its logo hanging from the top edge, then the build sequence on a dotted gold line with stops (`.path`).
+- Practical points are a plain `details_list`, with no boxes.
+- What the Olympiad stations test is never described.
+- The Dual Console logo is drawn in the page as line art, in pale blue and gold.
+- One solid button, and one outlined button (`.button_line`) only beside a solid one.
+- Ticket links carry the class `show_when_tickets_available`, so `check_for_tickets.js` points them all at the link in `tickets.txt`.
+
+**Tickets** (`.tickets`)
+
+- Two columns on white, in person (wider) and online, separated by one hairline and never boxed. Each has its price in navy Libre Baskerville and a list of what it includes.
+- One solid button under both, beside a line saying who sells the tickets, that buyers log in first, and how to do that without a UCL account.
 
 **Past meetings** (`timeline-year`, `timeline-entry`, `divider-light`)
 
@@ -681,13 +703,13 @@ Everything that moves on its own is tied to scrolling, using CSS scroll-driven a
 
 | Name | What moves | Timing |
 |---|---|---|
-| Header condense | The header shrinks from 7.5rem to 3.75rem, the seal from 5.5rem to 2.75rem and the lockup from 1rem to 0.74rem | The first 12rem of page scroll (`scroll(root)`, range `0 12rem`) |
-| Reveal (`.reveal`) | Fades in and rises 3rem | From `entry 10%` to `cover 40%` |
+| Header condense | The header shrinks from 7.5rem to 4.75rem, the seal from 5.5rem to 2.75rem and the lockup from 1rem to 0.74rem | The first 12rem of page scroll (`scroll(root)`, range `0 12rem`) |
+| Reveal (`.reveal`) | Fades in and rises 3rem | Over the first 14rem after it enters the screen, so text is solid by the time it is read |
 | Photo drift | The photograph moves from -10vh to +10vh inside its own section, so the frame never empties | The section's own view timeline |
 | First view | The image drifts down 12vh and scales from 1.06 to 1.12; the content lifts 4rem and fades | Image: `exit 0%` to `exit 100%`. Content: `exit 0%` to `exit 70%` |
 | Letter rise | The accent phrase's letters rise 0.45em and sharpen from an 8px blur, one after another | 0.9s each, 60ms stagger, `cubic-bezier(.2, .7, .2, 1)`, starting when the line is 60% visible and replaying when it re-enters from below. One phrase per page |
 | Delegate map | Countries fade in, in order of distance from London | The map's own view timeline |
-| University belt | The two rows of names drift in opposite directions and loop | 120s and 135s per loop, linear, always running; paused on hover. The only motion not tied to scrolling |
+| University belt | The two rows of names drift in opposite directions and loop | 120s and 135s per loop, linear, always running; paused on hover or with the "Pause" button beside its heading. The only motion not tied to scrolling |
 | Map label | The label fades in above the country and the country turns navy | 0.15s for the label and 0.2s for the colour, on pointing or tapping |
 | Story (`story.js`) | "INUGSC, 2011 to 2027": the section is pinned for 55svh of scrolling per edition. Each edition's year and lines rise 5rem into place and lift away. On the right, each edition has its own panel, which wipes up over the previous one (clip-path from the bottom, eased) as the edition changes (from 76% through the previous edition to 20% into its own): a photograph from that year's conference where the archive has one (`img/story/`, drifting 6% upward within its frame, captioned with the year), otherwise the year's theme and seal on the light band; 2027 is a mosaic of the committee's portraits: a 5 by 5 grid with solid seams, the seal and the caption in a navy square of 2 by 2 at the top left, or three rows of seven with the caption in a band beneath on narrow screens. The portraits are cropped for it by `src/story/committee_crops.py` into `img/story/committee/`, each with the face the same size and at the same height, so the faces line up. The year rail's hairline fills | Scrubbed by the section's own scroll position. Without the script or with reduced motion it is a plain list of editions |
 
@@ -695,7 +717,7 @@ Everything that moves on its own is tied to scrolling, using CSS scroll-driven a
 - Browsers without scroll timelines must show everything in its final state. A zero-length animation with `both` fill does this, so test in such a browser.
 - With `prefers-reduced-motion: reduce`, every animation is switched off and elements sit in their final state.
 - The header condense and the first view's motion sit inside `@supports (animation-timeline: ...)`, because their end states (a small header, invisible hero text) would be wrong in a browser that can't run them. There the header stays full size and the first view stays still.
-- **Fly-in from space (Google Earth Studio):** the home page's venue section (`#where`, after About) is a flight from space down to Marshgate, a video played by `flyin.js`. The footage comes from two Earth Studio projects on the INUGSC Google account, "INUGSC 2027 fly-in" (1920 by 1080) and "INUGSC 2027 fly-in portrait v2" (1080 by 1920), rendered as cloud videos and encoded by `src/flyin/encode.py` as `img/flyin/wide.mp4` (1600 by 900) and `img/flyin/tall.mp4` (810 by 1440, for phones), about 8 seconds each. The stage is pinned under the condensed header from the moment it comes into view, and the page moves past it: the section starts a screen early, under About, so About slides up off the stage, the stage stays for another 100svh of scrolling, and then Date and venue slides up over it. The stage itself never moves, so Google's attribution and the heading never cross. The flight is not tied to the scroll, which felt jerky: once About has gone and the whole stage is on view, the heading ("The venue", "UCL East, London") is left for a moment, then the video plays by itself and the heading lifts away. While it plays the page is held, because a single flick on a phone carried visitors straight past it: the page stays put (a fling that has carried it on is brought back) until the flight has ended and the buildings have been named, scrolling up lets go at once, and three separate attempts to scroll on skip it (spinning a mouse wheel without pausing counts as another attempt for every 700px, so about a second of spinning), not counting the scroll that arrived, the first bringing up "Keep scrolling to skip" at the top left. Following a link on the page never holds it. Two labels name Marshgate and One Pool Street during the drift at the end. Arriving from below, the section shows the last frame; once About covers it again it resets, ready to play the next time. Nothing loads until the section is a screen and a half away; until the video plays it shows its first frame (`d_start`, `m_start`). Google's attribution is part of every frame and must stay legible while the footage shows: the posters crop towards it, and the script places the video so that it never leaves the stage. With reduced motion, Save-Data, no MP4 support, a browser that will not play it (Low Power Mode on iPhones), or before the script runs, the section is one screen showing the flight's last frame (`img/flyin/d_end`, `m_end`) under a deeper shade in the scrim's colour, which stops short of the attribution.
+- **Fly-in from space (Google Earth Studio):** the home page's venue section (`#where`, after About) is a flight from space down to Marshgate, a video played by `flyin.js`. The footage comes from two Earth Studio projects on the INUGSC Google account, "INUGSC 2027 fly-in" (1920 by 1080) and "INUGSC 2027 fly-in portrait v2" (1080 by 1920), rendered as cloud videos and encoded by `src/flyin/encode.py` as `img/flyin/wide.mp4` (1600 by 900) and `img/flyin/tall.mp4` (810 by 1440, for phones), about 8 seconds each. The stage is pinned under the condensed header from the moment it comes into view, and the page moves past it: the section starts a screen early, under About, so About slides up off the stage, the stage stays for another 100svh of scrolling, and then Date and venue slides up over it. The stage itself never moves, so Google's attribution and the heading never cross. The flight is not tied to the scroll, which felt jerky: once About has gone and the whole stage is on view, the heading ("The venue", "UCL East, London") is left for a moment, then the video plays by itself and the heading lifts away. While it plays the page is held, because a single flick on a phone carried visitors straight past it: the page stays put (a fling that has carried it on is brought back) until the flight has ended and the buildings have been named, scrolling up lets go at once, and three separate attempts to scroll on skip it (spinning a mouse wheel without pausing counts as another attempt for every 700px, so about a second of spinning), not counting the scroll that arrived unless it goes on for more than a second. A "Skip" button is on show at the top right for as long as the page is held. Following a link on the page never holds it. Two labels name Marshgate and One Pool Street during the drift at the end. Arriving from below, the section shows the last frame; once About covers it again it resets, ready to play the next time. Nothing loads until the visitor has scrolled and the section is a screen and a half away; until the video plays it shows its first frame (`d_start`, `m_start`). Google's attribution is part of every frame and must stay legible while the footage shows: the posters crop towards it, and the script places the video so that it never leaves the stage. With reduced motion, Save-Data, no MP4 support, a browser that will not play it (Low Power Mode on iPhones), or before the script runs, the section is one screen showing the flight's last frame (`img/flyin/d_end`, `m_end`) under a deeper shade in the scrim's colour, which stops short of the attribution.
 
 ## Imagery
 
@@ -724,7 +746,7 @@ Everything that moves on its own is tied to scrolling, using CSS scroll-driven a
 | Above 1340px | Full layout, 4rem gutter |
 | 1181 to 1340px | 3rem gutter. Header links step down to 1rem with tighter gaps |
 | 1001 to 1180px | 2.5rem gutter. Header links step down to 0.92rem and the lockup to 0.86rem |
-| 1000px and below | The header (5rem, condensing to 3.5rem) collapses to a menu. Split sections stack with the photo first at 40vh. Details lists fold to one column. Bands use `section-mobile` and `gutter-mobile`. The first view's actions stack. The numbers form a two-by-two grid, and year seals and sponsor logos sit three to a row |
+| 1000px and below | The header (5.5rem, condensing to 4.25rem) collapses to a menu. Split sections stack with the photo first at 40vh. Details lists fold to one column. Bands use `section-mobile` and `gutter-mobile`. The first view's actions stack. The numbers form a two-by-two grid, and year seals and sponsor logos sit three to a row |
 
 - Touch targets are at least 44px tall.
 - Display sizes scale with the `clamp()` values in Typography. Never set a fixed pixel size for display type.

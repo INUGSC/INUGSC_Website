@@ -27,6 +27,53 @@
     });
 })();
 
+// The header takes the colour of whichever section is directly beneath it, so it always reads as
+// part of the page. It changes at the moment that section's edge meets the header.
+(function () {
+    const header = document.querySelector(".site_header");
+    const theme = document.querySelector('meta[name="theme-color"]');
+    if (!header) return;
+    const bands = { band_navy: "navy", band_light: "light", band_white: "white" };
+    let waiting = false;
+
+    // The link to the section you are in is underlined (on the home page, where the links lead)
+    const links = [...header.querySelectorAll('.site_nav a[href^="#"]')];
+    function mark(id) {
+        if (id === "where") id = "venue";        // the flight belongs to Date and venue
+        links.forEach(link => {
+            if (link.hash === "#" + id) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+        });
+    }
+
+    function match() {
+        waiting = false;
+        const y = Math.ceil(header.getBoundingClientRect().bottom) + 1;
+        const hit = document.elementsFromPoint(2, y).find(e => e.closest("main > section"));
+        if (!hit) return;
+        const under = hit.closest("main > section");
+        mark(under.id);
+        // a section can hold bands of its own, as the Olympiad does: the nearest one counts
+        const surface = hit.closest(".band_deep, .band_navy, .band_light, .band_white") || under;
+        const name = Object.keys(bands).find(band => surface.classList.contains(band));
+        const band = name ? bands[name] : "deep";
+        if (header.dataset.band === band) return;
+        header.dataset.band = band;
+        if (theme) theme.content = { navy: "#1d1d5f", deep: "#0e0e33", light: "#e1e8f0", white: "#ffffff" }[band];
+    }
+
+    function ask() {
+        if (waiting) return;
+        waiting = true;
+        requestAnimationFrame(match);
+    }
+
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    window.addEventListener("load", ask);
+    match();
+})();
+
 // Delegate map: point at a lit country to name it. The nearest lit country to the
 // pointer wins, so small neighbours (the UK and Belgium, Italy and Malta) stay easy
 // to tell apart. On a phone, tap near a country; tap anywhere else to clear the label.
@@ -112,33 +159,69 @@
     });
 })();
 
-// "Coming soon." letters rise in one after another as the line arrives,
-// and replay if the visitor scrolls back up and down again.
+// Workshops: pointing at a title shows its picture and description beside the list. On phones and
+// tablets a tap opens it in place instead. Without this script every workshop is simply shown open.
 (function () {
-    let line = document.querySelector(".coming_soon_line");
-    if (!line || !("IntersectionObserver" in window)) return;
+    const list = document.querySelector(".workshop_list");
+    if (!list) return;
 
-    let text = line.textContent;
-    line.setAttribute("aria-label", text);
-    line.textContent = "";
-    [...text].forEach((character, i) => {
-        let span = document.createElement("span");
-        span.className = "coming_soon_char";
-        span.setAttribute("aria-hidden", "true");
-        span.style.setProperty("--i", i);
-        span.textContent = character == " " ? " " : character;
-        line.appendChild(span);
-    });
-    line.classList.add("letters_ready");
+    const wide = window.matchMedia("(min-width: 1001px)");
+    const workshops = [...list.querySelectorAll(".workshop")];
 
-    new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                line.classList.add("letters_in");
-            } else if (entry.boundingClientRect.top > 0) {
-                // only reset when it has dropped back below the screen
-                line.classList.remove("letters_in");
-            }
+    function set(workshop, open) {
+        workshop.classList.toggle("is_open", open);
+        workshop.querySelector("button").setAttribute("aria-expanded", open);
+    }
+
+    function choose(chosen) {
+        workshops.forEach(workshop => set(workshop, workshop === chosen));
+    }
+
+    // the first one starts open, so a picture is always on show
+    function reset() {
+        choose(workshops[0]);
+    }
+
+    let pointing = 0;
+
+    workshops.forEach(workshop => {
+        const button = workshop.querySelector("button");
+        button.addEventListener("pointerenter", event => {
+            if (!wide.matches || event.pointerType !== "mouse") return;
+            // a moment's pause, so crossing a title on the way to the description doesn't change it
+            clearTimeout(pointing);
+            pointing = setTimeout(() => choose(workshop), 150);
         });
-    }, { threshold: 0.6 }).observe(line);
+        button.addEventListener("pointerleave", () => clearTimeout(pointing));
+        button.addEventListener("focus", () => {
+            if (wide.matches) choose(workshop);
+        });
+        button.addEventListener("click", () => {
+            if (wide.matches) choose(workshop);
+            else set(workshop, !workshop.classList.contains("is_open"));
+        });
+    });
+
+    wide.addEventListener("change", reset);
+    list.classList.add("workshops_ready");
+    reset();
 })();
+
+// University belt: a button to stop and restart it, for touch and keyboard as well as the mouse
+(function () {
+    const belt = document.querySelector(".belt");
+    const button = belt && belt.querySelector(".belt_pause");
+    if (!button || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+        button.textContent = belt.classList.toggle("belt_paused") ? "Play" : "Pause";
+    });
+})();
+
+// Keynote speakers: "Full bio" opens the biography underneath
+document.querySelectorAll(".keynote").forEach(speaker => {
+    const button = speaker.querySelector(".keynote_flip");
+    button.addEventListener("click", () => {
+        button.setAttribute("aria-expanded", speaker.classList.toggle("is_flipped"));
+    });
+});
