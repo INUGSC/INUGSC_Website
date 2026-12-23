@@ -704,9 +704,9 @@ Everything that moves on its own is tied to scrolling, using CSS scroll-driven a
 | Name | What moves | Timing |
 |---|---|---|
 | Header condense | The header shrinks from 7.5rem to 4.75rem, the seal from 5.5rem to 2.75rem and the lockup from 1rem to 0.74rem | The first 12rem of page scroll (`scroll(root)`, range `0 12rem`) |
-| Reveal (`.reveal`) | Fades in and rises 3rem | Over the first 14rem after it enters the screen, so text is solid by the time it is read |
+| Reveal (`.reveal`) | Fades in and rises 3rem | Over the first 14rem after it enters the screen, so text is solid by the time it is read. Not at 1000px and below, where text never fades with the scroll |
 | Photo drift | The photograph moves from -10vh to +10vh inside its own section, so the frame never empties | The section's own view timeline |
-| First view | The image drifts down 12vh and scales from 1.06 to 1.12; the content lifts 4rem and fades | Image: `exit 0%` to `exit 100%`. Content: `exit 0%` to `exit 70%` |
+| First view | The image drifts down 12vh and scales from 1.06 to 1.12; the content lifts 4rem and fades | Image: `exit 0%` to `exit 100%`. Content: `exit 0%` to `exit 70%`, and not at 1000px and below |
 | Letter rise | The accent phrase's letters rise 0.45em and sharpen from an 8px blur, one after another | 0.9s each, 60ms stagger, `cubic-bezier(.2, .7, .2, 1)`, starting when the line is 60% visible and replaying when it re-enters from below. One phrase per page |
 | Delegate map | Countries fade in, in order of distance from London | The map's own view timeline |
 | University belt | The two rows of names drift in opposite directions and loop | 120s and 135s per loop, linear, always running; paused on hover or with the "Pause" button beside its heading. The only motion not tied to scrolling |
