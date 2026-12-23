@@ -33,6 +33,10 @@
         loadImages();
     }
 
+    // On phones the words stay solid for nearly all of an edition's scrolling and change over quickly,
+    // so they never fade while someone is still reading them
+    const phone = window.matchMedia("(max-width: 1000px)");
+
     const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
     const ease = t => t * t * (3 - 2 * t);
 
@@ -54,15 +58,16 @@
         frame = 0;
         // 0 at the start of the first edition, `count` at the end of the last
         const position = progress() * count;
+        const [hold, change, lift] = phone.matches ? [0.42, 0.07, 2] : [0.28, 0.2, 5];
 
         steps.forEach((step, i) => {
             // Distance from this edition's centre, in editions
             const d = position - (i + 0.5);
             const pinnedEnd = (i === 0 && d < 0) || (i === count - 1 && d > 0);
-            const fade = pinnedEnd ? 1 : clamp(1 - (Math.abs(d) - 0.28) / 0.2, 0, 1);
+            const fade = pinnedEnd ? 1 : clamp(1 - (Math.abs(d) - hold) / change, 0, 1);
             step.style.opacity = fade.toFixed(3);
             const shift = pinnedEnd ? 0 : clamp(d, -0.5, 0.5);
-            step.style.transform = `translateY(${(-shift * 5).toFixed(2)}rem)`;
+            step.style.transform = `translateY(${(-shift * lift).toFixed(2)}rem)`;
             step.style.visibility = fade > 0 ? "" : "hidden";
         });
 
