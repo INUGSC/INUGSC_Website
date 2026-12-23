@@ -501,20 +501,20 @@ Every page hangs from two kinds of line.
 2. About: what happens over the two days (talks, workshops, research, who it's for) and the endorsements, beside a workshop photo
 3. The venue: the fly-in from space to Marshgate (see Motion), which Date and venue then slides up over
 4. Date and venue, with the map
-5. Story: the editions from 2011 to 2027
-6. Widening participation (a text band linking to `/wp/`)
-7. Delegates map, with the university belt
-8. Keynote speakers
-9. Workshops
-10. The Surgical Olympiad
-11. Dual Console, the hackathon
-12. What an in-person ticket includes
-13. Testimonials
+5. Keynote speakers, ending with a "Buy tickets" button
+6. Workshops
+7. Tickets: in person and online, with prices, what each includes and how to log in
+8. The Surgical Olympiad
+9. Dual Console, the hackathon
+10. Testimonials
+11. Story: the editions from 2011 to 2027
+12. Delegates map, with the university belt
+13. Widening participation (a text band linking to `/wp/`)
 14. Abstract competition
 15. Partner with us, followed by previous sponsors
 16. Contact and footer
 
-The menu follows this order: About, Date and venue, Speakers, Workshops, Surgical Olympiad, Hackathon, Abstract competition, Committee, Partner with us. Explain before impressing: the first two screens say what the conference is, and the set pieces come after.
+The menu follows this order: About, Date and venue, Speakers, Workshops, Tickets, Surgical Olympiad, Hackathon, Committee, Partner with us. The link to the section on screen is underlined. The reasons to come and the ticket sit before the side events and the history: the in-person ticket comes first.
 
 **Inner pages**
 
@@ -606,21 +606,27 @@ These follow the IChO pattern: a 4:5 portrait beside the letter on desktop, with
 
 **Speakers and workshops** (`speaker-name`, `speaker-role`)
 
-- Keynote speakers (`.keynotes`) sit two across on deep navy, with no card behind them. "Full bio" opens the biography underneath. Each round portrait has a ring of gold dots, and those flying in have a small plane on it.
-- Workshops (`.workshop_list`) are on navy. On wide screens the titles are on the left, and pointing at one shows its picture and description on the right. On phones each title opens in place with a tap. Pictures carry their credit.
+- Keynote speakers (`.keynotes`) sit two across on deep navy, with no card behind them. "Full bio" opens the biography underneath. Each round portrait has a ring of gold dots, and those flying in have a small plane on it. On wide screens the portrait sits beside the text.
+- Workshops (`.workshop_list`) are on navy. On wide screens the titles are on the left, and pointing at one shows its picture and description on the right. On phones each title opens in place with a tap. The first workshop starts open. Major trauma, Stryker and VB Spine always come first, in that order. Pictures carry their credit.
 
 **Gold** (`.gold`)
 
-- Gold `#c9a54c` marks the one thing to notice in a line: a first, a price, a tagline. Only on navy or deep navy, never on white or light bands, where it is too faint.
+- Gold `#c9a54c` marks the one thing to notice: at most two phrases in a section, besides the speakers' rings and lines. It never marks words inside a paragraph, where it looks like a link. Only on navy or deep navy, never on white or light bands, where it is too faint.
 
 **Olympiad and hackathon** (`.feature`)
 
-- Label, large heading, gold italic tagline and subtitle, then the introduction beside a line in Libre Baskerville with a gold rule.
-- Anything in order sits on a dotted gold line with stops (`.path`). Practical points are plain text in three columns (`.notes`), with no lines or boxes.
+- Their headings are `headline-md`, smaller than those of Speakers, Workshops and Tickets (up to 3.6rem), because they are side events.
+- Each has its own layout. The Olympiad is three parts, each on its own solid colour so they read separately: what it is, beside a photograph running off the left edge (deep navy); the Saturday, with its times (light blue-grey); and the entry steps, each with its own action (deep navy). Dual Console opens with its logo hanging from the top edge, then the build sequence on a dotted gold line with stops (`.path`).
+- Practical points are a plain `details_list`, with no boxes.
 - What the Olympiad stations test is never described.
 - The Dual Console logo is drawn in the page as line art, in pale blue and gold.
 - One solid button, and one outlined button (`.button_line`) only beside a solid one.
 - Ticket links carry the class `show_when_tickets_available`, so `check_for_tickets.js` points them all at the link in `tickets.txt`.
+
+**Tickets** (`.tickets`)
+
+- Two columns on white, in person (wider) and online, separated by one hairline and never boxed. Each has its price in navy Libre Baskerville and a list of what it includes.
+- One solid button under both, beside a line saying who sells the tickets, that buyers log in first, and how to do that without a UCL account.
 
 **Past meetings** (`timeline-year`, `timeline-entry`, `divider-light`)
 
@@ -698,12 +704,12 @@ Everything that moves on its own is tied to scrolling, using CSS scroll-driven a
 | Name | What moves | Timing |
 |---|---|---|
 | Header condense | The header shrinks from 7.5rem to 4.75rem, the seal from 5.5rem to 2.75rem and the lockup from 1rem to 0.74rem | The first 12rem of page scroll (`scroll(root)`, range `0 12rem`) |
-| Reveal (`.reveal`) | Fades in and rises 3rem | From `entry 10%` to `cover 40%` |
+| Reveal (`.reveal`) | Fades in and rises 3rem | Over the first 14rem after it enters the screen, so text is solid by the time it is read |
 | Photo drift | The photograph moves from -10vh to +10vh inside its own section, so the frame never empties | The section's own view timeline |
 | First view | The image drifts down 12vh and scales from 1.06 to 1.12; the content lifts 4rem and fades | Image: `exit 0%` to `exit 100%`. Content: `exit 0%` to `exit 70%` |
 | Letter rise | The accent phrase's letters rise 0.45em and sharpen from an 8px blur, one after another | 0.9s each, 60ms stagger, `cubic-bezier(.2, .7, .2, 1)`, starting when the line is 60% visible and replaying when it re-enters from below. One phrase per page |
 | Delegate map | Countries fade in, in order of distance from London | The map's own view timeline |
-| University belt | The two rows of names drift in opposite directions and loop | 120s and 135s per loop, linear, always running; paused on hover. The only motion not tied to scrolling |
+| University belt | The two rows of names drift in opposite directions and loop | 120s and 135s per loop, linear, always running; paused on hover or with the "Pause" button beside its heading. The only motion not tied to scrolling |
 | Map label | The label fades in above the country and the country turns navy | 0.15s for the label and 0.2s for the colour, on pointing or tapping |
 | Story (`story.js`) | "INUGSC, 2011 to 2027": the section is pinned for 55svh of scrolling per edition. Each edition's year and lines rise 5rem into place and lift away. On the right, each edition has its own panel, which wipes up over the previous one (clip-path from the bottom, eased) as the edition changes (from 76% through the previous edition to 20% into its own): a photograph from that year's conference where the archive has one (`img/story/`, drifting 6% upward within its frame, captioned with the year), otherwise the year's theme and seal on the light band; 2027 is a mosaic of the committee's portraits: a 5 by 5 grid with solid seams, the seal and the caption in a navy square of 2 by 2 at the top left, or three rows of seven with the caption in a band beneath on narrow screens. The portraits are cropped for it by `src/story/committee_crops.py` into `img/story/committee/`, each with the face the same size and at the same height, so the faces line up. The year rail's hairline fills | Scrubbed by the section's own scroll position. Without the script or with reduced motion it is a plain list of editions |
 
@@ -711,7 +717,7 @@ Everything that moves on its own is tied to scrolling, using CSS scroll-driven a
 - Browsers without scroll timelines must show everything in its final state. A zero-length animation with `both` fill does this, so test in such a browser.
 - With `prefers-reduced-motion: reduce`, every animation is switched off and elements sit in their final state.
 - The header condense and the first view's motion sit inside `@supports (animation-timeline: ...)`, because their end states (a small header, invisible hero text) would be wrong in a browser that can't run them. There the header stays full size and the first view stays still.
-- **Fly-in from space (Google Earth Studio):** the home page's venue section (`#where`, after About) is a flight from space down to Marshgate, a video played by `flyin.js`. The footage comes from two Earth Studio projects on the INUGSC Google account, "INUGSC 2027 fly-in" (1920 by 1080) and "INUGSC 2027 fly-in portrait v2" (1080 by 1920), rendered as cloud videos and encoded by `src/flyin/encode.py` as `img/flyin/wide.mp4` (1600 by 900) and `img/flyin/tall.mp4` (810 by 1440, for phones), about 8 seconds each. The stage is pinned under the condensed header from the moment it comes into view, and the page moves past it: the section starts a screen early, under About, so About slides up off the stage, the stage stays for another 100svh of scrolling, and then Date and venue slides up over it. The stage itself never moves, so Google's attribution and the heading never cross. The flight is not tied to the scroll, which felt jerky: once About has gone and the whole stage is on view, the heading ("The venue", "UCL East, London") is left for a moment, then the video plays by itself and the heading lifts away. While it plays the page is held, because a single flick on a phone carried visitors straight past it: the page stays put (a fling that has carried it on is brought back) until the flight has ended and the buildings have been named, scrolling up lets go at once, and three separate attempts to scroll on skip it (spinning a mouse wheel without pausing counts as another attempt for every 700px, so about a second of spinning), not counting the scroll that arrived, the first bringing up "Keep scrolling to skip" at the top left. Following a link on the page never holds it. Two labels name Marshgate and One Pool Street during the drift at the end. Arriving from below, the section shows the last frame; once About covers it again it resets, ready to play the next time. Nothing loads until the section is a screen and a half away; until the video plays it shows its first frame (`d_start`, `m_start`). Google's attribution is part of every frame and must stay legible while the footage shows: the posters crop towards it, and the script places the video so that it never leaves the stage. With reduced motion, Save-Data, no MP4 support, a browser that will not play it (Low Power Mode on iPhones), or before the script runs, the section is one screen showing the flight's last frame (`img/flyin/d_end`, `m_end`) under a deeper shade in the scrim's colour, which stops short of the attribution.
+- **Fly-in from space (Google Earth Studio):** the home page's venue section (`#where`, after About) is a flight from space down to Marshgate, a video played by `flyin.js`. The footage comes from two Earth Studio projects on the INUGSC Google account, "INUGSC 2027 fly-in" (1920 by 1080) and "INUGSC 2027 fly-in portrait v2" (1080 by 1920), rendered as cloud videos and encoded by `src/flyin/encode.py` as `img/flyin/wide.mp4` (1600 by 900) and `img/flyin/tall.mp4` (810 by 1440, for phones), about 8 seconds each. The stage is pinned under the condensed header from the moment it comes into view, and the page moves past it: the section starts a screen early, under About, so About slides up off the stage, the stage stays for another 100svh of scrolling, and then Date and venue slides up over it. The stage itself never moves, so Google's attribution and the heading never cross. The flight is not tied to the scroll, which felt jerky: once About has gone and the whole stage is on view, the heading ("The venue", "UCL East, London") is left for a moment, then the video plays by itself and the heading lifts away. While it plays the page is held, because a single flick on a phone carried visitors straight past it: the page stays put (a fling that has carried it on is brought back) until the flight has ended and the buildings have been named, scrolling up lets go at once, and three separate attempts to scroll on skip it (spinning a mouse wheel without pausing counts as another attempt for every 700px, so about a second of spinning), not counting the scroll that arrived unless it goes on for more than a second. A "Skip" button is on show at the top right for as long as the page is held. Following a link on the page never holds it. Two labels name Marshgate and One Pool Street during the drift at the end. Arriving from below, the section shows the last frame; once About covers it again it resets, ready to play the next time. Nothing loads until the visitor has scrolled and the section is a screen and a half away; until the video plays it shows its first frame (`d_start`, `m_start`). Google's attribution is part of every frame and must stay legible while the footage shows: the posters crop towards it, and the script places the video so that it never leaves the stage. With reduced motion, Save-Data, no MP4 support, a browser that will not play it (Low Power Mode on iPhones), or before the script runs, the section is one screen showing the flight's last frame (`img/flyin/d_end`, `m_end`) under a deeper shade in the scrim's colour, which stops short of the attribution.
 
 ## Imagery
 

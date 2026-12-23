@@ -1,11 +1,14 @@
+// The page is written as if tickets are on sale, so the buttons still work if tickets.txt can't be
+// read. When tickets.txt says anything other than YES, they are hidden.
 function handleTicketsFile(ticketsFileContents) {
+    if (!ticketsFileContents) return;
     let lines = ticketsFileContents.split("\n");
 
     let ticketsAvailable = false;
     let ticketLink = "";
     
     for (let i = 0; i < lines.length; i++) {
-        let line = lines[i];
+        let line = lines[i].trim();
         if (line.toUpperCase().startsWith("TICKETS AVAILABLE")) {
             ticketsAvailable = line.toUpperCase().endsWith("YES");
         } else if (line.toUpperCase().startsWith("TICKET LINK")) {
@@ -34,6 +37,9 @@ function handleTicketsFile(ticketsFileContents) {
             i.hidden = false;
             if (i.tagName == "A" && ticketLink) i.href = ticketLink;
         });
+    } else {
+        document.querySelectorAll(".show_when_tickets_available").forEach(i => { i.hidden = true; });
+        document.querySelectorAll(".remove_when_tickets_available").forEach(i => { i.hidden = false; });
     }
 }
 

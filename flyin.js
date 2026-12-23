@@ -94,7 +94,7 @@
     let raf = 0;
     let lastY = window.scrollY;
     let reveal = 0;              // how far the section reaches up under About
-    let holding = false, holdAt = 0, holdTimer = 0, attempts = 0, burstEnd = 0, pushed = 0, arriving = false;
+    let holding = false, holdAt = 0, heldSince = 0, holdTimer = 0, attempts = 0, burstEnd = 0, pushed = 0, arriving = false;
     let touchY = null, touchCounted = false;
     let navUntil = 0;            // following a link to further down the page: no hold
 
@@ -278,11 +278,17 @@
 
     // ---------- Holding the page while it plays ----------
 
-    const hint = document.createElement("p");
-    hint.className = "flyin_hint";
-    hint.textContent = "Keep scrolling to skip";
-    hint.setAttribute("aria-hidden", "true");
-    stage.appendChild(hint);
+    // On show for as long as the page is held
+    const skip = document.createElement("button");
+    skip.type = "button";
+    skip.className = "flyin_skip";
+    skip.textContent = "Skip";
+    stage.appendChild(skip);
+    skip.addEventListener("click", () => {
+        letGo();
+        navUntil = performance.now() + 2500;
+        if (after) after.scrollIntoView();
+    });
 
     const DOWN_KEYS = new Set([" ", "PageDown", "ArrowDown", "End"]);
     const UP_KEYS = new Set(["PageUp", "ArrowUp", "Home"]);
@@ -291,6 +297,7 @@
         holding = true;
         holdAt = at;
         attempts = 0;
+        heldSince = performance.now();
         burstEnd = performance.now();    // the scroll that brought them here is not an attempt,
         arriving = true;                 // however long the wheel keeps spinning
         pushed = 0;
@@ -313,7 +320,6 @@
         holding = false;
         clearTimeout(holdTimer);
         root.classList.remove("flyin_hold");
-        stage.classList.remove("flyin_hinted");
         window.removeEventListener("wheel", onWheel, { passive: false });
         window.removeEventListener("touchstart", onTouchStart, { passive: true });
         window.removeEventListener("touchmove", onTouchMove, { passive: false });
@@ -322,10 +328,9 @@
         lastY = window.scrollY;
     }
 
-    // An attempt to scroll on: the first brings up the hint, and enough of them skip the rest
+    // An attempt to scroll on: enough of them skip the rest
     function attempt() {
         attempts++;
-        stage.classList.add("flyin_hinted");
         if (attempts >= SKIP_AFTER) letGo();
     }
 
@@ -333,8 +338,8 @@
     function burst(now, delta = 0) {
         const fresh = now - burstEnd > BURST;
         burstEnd = now;
-        // Until the scroll that brought them here pauses, nothing counts
-        if (arriving && !fresh) return;
+        // Until the scroll that brought them here pauses, or has gone on for a second, nothing counts
+        if (arriving && !fresh && now - heldSince < 1000) return;
         arriving = false;
         pushed += delta;
         if (fresh || pushed >= PUSH) {
@@ -501,7 +506,8 @@
         window.addEventListener("resize", resize);
         if (document.fonts) document.fonts.ready.then(measure);
 
-        // Start loading when the section is a screen and a half away
+        // Start loading when the section is a screen and a half away, but not before the visitor
+        // scrolls: on a phone it is that close from the start, and the video is 3MB
         if ("IntersectionObserver" in window) {
             const watch = new IntersectionObserver(entries => {
                 if (entries.some(entry => entry.isIntersecting)) {
@@ -509,7 +515,8 @@
                     load();
                 }
             }, { rootMargin: "150% 0px" });
-            watch.observe(section);
+            if (window.scrollY > 0) watch.observe(section);
+            else window.addEventListener("scroll", () => watch.observe(section), { once: true, passive: true });
         } else {
             load();
         }

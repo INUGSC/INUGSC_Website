@@ -1,6 +1,6 @@
 // Abstract competition: reads abstracts.txt and closes submissions when it says so or when the
-// closing time has passed. Closed, the elements marked .abstracts_open_only are removed and the
-// section's status line shows the closed message.
+// closing time has passed. The page is written closed: while submissions are open, the elements
+// marked .abstracts_open_only are shown and the status line takes the text in its data-open.
 
 const ABSTRACTS_DEFAULT_CLOSES = "2026-12-08 23:59";
 const ABSTRACTS_DEFAULT_MESSAGE = "Submissions have closed. Results will be announced soon.";
@@ -29,6 +29,8 @@ function applyAbstracts(settings) {
         if (settings.link) {
             document.querySelectorAll(".abstracts_form_link").forEach(a => a.href = settings.link);
         }
+        document.querySelectorAll(".abstracts_open_only").forEach(el => { el.hidden = false; });
+        document.querySelectorAll(".abstracts_status").forEach(el => { el.textContent = el.dataset.open; });
         return;
     }
     document.querySelectorAll(".abstracts_open_only").forEach(el => el.remove());

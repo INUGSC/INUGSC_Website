@@ -36,12 +36,26 @@
     const bands = { band_navy: "navy", band_light: "light", band_white: "white" };
     let waiting = false;
 
+    // The link to the section you are in is underlined (on the home page, where the links lead)
+    const links = [...header.querySelectorAll('.site_nav a[href^="#"]')];
+    function mark(id) {
+        if (id === "where") id = "venue";        // the flight belongs to Date and venue
+        links.forEach(link => {
+            if (link.hash === "#" + id) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+        });
+    }
+
     function match() {
         waiting = false;
         const y = Math.ceil(header.getBoundingClientRect().bottom) + 1;
-        const under = document.elementsFromPoint(2, y).map(e => e.closest("main > section")).find(Boolean);
-        if (!under) return;
-        const name = Object.keys(bands).find(band => under.classList.contains(band));
+        const hit = document.elementsFromPoint(2, y).find(e => e.closest("main > section"));
+        if (!hit) return;
+        const under = hit.closest("main > section");
+        mark(under.id);
+        // a section can hold bands of its own, as the Olympiad does: the nearest one counts
+        const surface = hit.closest(".band_deep, .band_navy, .band_light, .band_white") || under;
+        const name = Object.keys(bands).find(band => surface.classList.contains(band));
         const band = name ? bands[name] : "deep";
         if (header.dataset.band === band) return;
         header.dataset.band = band;
@@ -163,16 +177,22 @@
         workshops.forEach(workshop => set(workshop, workshop === chosen));
     }
 
-    // wide screens always show one; phones start with them all closed
+    // the first one starts open, so a picture is always on show
     function reset() {
-        choose(wide.matches ? workshops[workshops.length - 1] : null);
+        choose(workshops[0]);
     }
+
+    let pointing = 0;
 
     workshops.forEach(workshop => {
         const button = workshop.querySelector("button");
         button.addEventListener("pointerenter", event => {
-            if (wide.matches && event.pointerType === "mouse") choose(workshop);
+            if (!wide.matches || event.pointerType !== "mouse") return;
+            // a moment's pause, so crossing a title on the way to the description doesn't change it
+            clearTimeout(pointing);
+            pointing = setTimeout(() => choose(workshop), 150);
         });
+        button.addEventListener("pointerleave", () => clearTimeout(pointing));
         button.addEventListener("focus", () => {
             if (wide.matches) choose(workshop);
         });
@@ -185,6 +205,17 @@
     wide.addEventListener("change", reset);
     list.classList.add("workshops_ready");
     reset();
+})();
+
+// University belt: a button to stop and restart it, for touch and keyboard as well as the mouse
+(function () {
+    const belt = document.querySelector(".belt");
+    const button = belt && belt.querySelector(".belt_pause");
+    if (!button || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+        button.textContent = belt.classList.toggle("belt_paused") ? "Play" : "Pause";
+    });
 })();
 
 // Keynote speakers: "Full bio" opens the biography underneath
