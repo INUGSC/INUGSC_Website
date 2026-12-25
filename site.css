@@ -1657,9 +1657,9 @@ g.dotmap_country.is_active path.dotmap_hl {
     line-height: 1.45;
 }
 
-/* The Olympiad opens like the split sections: a photograph on the left, running off the page,
-   with the introduction beside it. Two more parts follow, each on its own colour: the day on
-   light blue-grey, then how to enter on deep navy. */
+/* The Olympiad opens like the split sections: its video on the left, with the introduction
+   beside it. Two more parts follow, each on its own colour: the day on light blue-grey, then
+   how to enter on deep navy. */
 .olympiad {
     padding: 0;
 }
@@ -1669,28 +1669,57 @@ g.dotmap_country.is_active path.dotmap_hl {
     grid-template-columns: 44fr 56fr;
 }
 
-.olympiad_photo {
-    position: relative;
-    min-height: 44rem;
-    margin: 0;
+/* The video plays where its cover is. Both are colour corrected to the section's deep navy
+   (src/olympiad/encode.py), so they have no visible edge: they fill the height under the header
+   and start on the gutter line. */
+.film {
+    padding-left: var(--gutter);
 }
 
-.olympiad_photo img {
-    position: absolute;
-    inset: 0;
+.film_frame {
+    position: relative;
+    width: min(100%, clamp(40rem, 100svh - var(--header-compact), 56rem) * 9 / 16);
+    aspect-ratio: 9 / 16;
+}
+
+.film_frame video,
+.film_cover img {
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: 50% 30%;
 }
 
-.olympiad_photo figcaption {
+.film_cover {
     position: absolute;
-    left: 1.4rem;
-    bottom: 1.4rem;
-    padding: 0.45rem 0.75rem;
-    font-size: 0.9rem;
-    background: var(--deep-navy);
+    inset: 0;
+}
+
+.film_cover:focus-visible {
+    outline-offset: -4px;
+}
+
+/* in the clear space under the cover's text, on the same left edge */
+.film_play {
+    position: absolute;
+    left: 6.1%;
+    bottom: 4.2%;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.film_cover:hover .film_play {
+    background: var(--band);
+}
+
+.film_play svg {
+    width: 0.75rem;
+    height: 0.875rem;
+    fill: currentColor;
+}
+
+.film_playing .film_cover {
+    display: none;
 }
 
 .olympiad_text {
@@ -2610,16 +2639,14 @@ g.dotmap_country.is_active path.dotmap_hl {
         grid-template-columns: 1fr;
     }
 
-    .olympiad_photo {
-        height: 62vw;
-        min-height: 0;
-        max-height: 60svh;
+    /* centred, and never taller than the screen under the header */
+    .film {
+        padding: 0 var(--gutter);
     }
 
-    .olympiad_photo figcaption {
-        left: 0.75rem;
-        bottom: 0.75rem;
-        font-size: 0.8rem;
+    .film_frame {
+        width: min(100%, max(28rem, 100svh - var(--header-compact)) * 9 / 16);
+        margin: 0 auto;
     }
 
     .olympiad_text {
@@ -2795,6 +2822,11 @@ g.dotmap_country.is_active path.dotmap_hl {
 }
 
 @media (max-width: 640px) {
+    /* on a phone it always spans the text, from gutter to gutter */
+    .film_frame {
+        width: 100%;
+    }
+
     .committee_grid {
         --columns: 2;
         --column-gap: 1rem;
