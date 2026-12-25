@@ -10,6 +10,10 @@ the edges of the video disappear into the page. Gold, skin, white and black are 
 is the photograph on the cover, which keeps its natural colour. The cover's text sits on exactly
 the page's colour.
 
+The reel is BT.601 but is not labelled, so players take it for BT.709 and show its gold a little
+orange. It is read as BT.601 here, which brings the gold back to the site's #c9a54c, and the web
+version is labelled. Check this if a later reel is exported differently.
+
 Writes film.mp4 (1080 by 1920, under Cloudflare Pages' limit of 25MB a file), cover.avif and
 cover.jpg, and captions.vtt. Needs ffmpeg, numpy, and Pillow with AVIF support.
 """
@@ -141,9 +145,10 @@ with tempfile.TemporaryDirectory() as tmp:
     def encode(start):
         subprocess.run([
             "ffmpeg", "-v", "error", "-y", "-ss", str(start / FPS), "-i", reel, "-frames:v", str(size), "-an",
-            "-vf", "scale=in_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int+full_chroma_inp,"
+            "-vf", "scale=in_color_matrix=bt601:flags=lanczos+accurate_rnd+full_chroma_int+full_chroma_inp,"
                    "format=gbrp10le,lut3d=navy.cube:interp=tetrahedral,"
-                   "scale=out_color_matrix=bt709:out_range=tv:sws_dither=ed:flags=lanczos+accurate_rnd,format=yuv420p",
+                   "scale=out_color_matrix=bt709:out_range=tv:sws_dither=ed:flags=lanczos+accurate_rnd,"
+                   "format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709",
             "-c:v", "libx264", "-preset", "medium", "-crf", "26", "-profile:v", "high", "-g", str(GOP),
             "-x264-params", "chroma-qp-offset=-4", "-threads", "3",
             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", f"{start}.mp4",
