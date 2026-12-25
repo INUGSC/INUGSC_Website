@@ -225,3 +225,37 @@ document.querySelectorAll(".keynote").forEach(speaker => {
         button.setAttribute("aria-expanded", speaker.classList.toggle("is_flipped"));
     });
 });
+
+// The Olympiad video plays in place of its cover. Nothing is downloaded before it is asked for.
+// Without this script the cover is a plain link to the video.
+(function () {
+    const frame = document.querySelector(".film_frame");
+    if (!frame) return;
+    const cover = frame.querySelector(".film_cover");
+    const video = frame.querySelector("video");
+
+    cover.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;     // a new tab, if asked for
+        event.preventDefault();
+        video.poster = cover.querySelector("img").currentSrc;     // the same picture while it loads
+        video.controls = true;
+        frame.classList.add("film_playing");
+        video.focus({ preventScroll: true });
+        const started = video.play();
+        if (started) started.catch(() => {});       // refused: the cover and the controls are there
+    });
+
+    // At the end the cover comes back, unless it is being watched full screen
+    video.addEventListener("ended", () => {
+        if (document.fullscreenElement || video.webkitDisplayingFullscreen) return;
+        const focused = document.activeElement === video;
+        video.controls = false;
+        frame.classList.remove("film_playing");
+        if (focused) cover.focus({ preventScroll: true });
+    });
+
+    // Scrolled right past it: stop the sound
+    if ("IntersectionObserver" in window) new IntersectionObserver(([seen]) => {
+        if (!seen.isIntersecting && document.pictureInPictureElement !== video) video.pause();
+    }).observe(frame);
+})();

@@ -14,7 +14,7 @@
         <meta property="og:image" content="https://inugsc.org/img/og_inugsc_2027.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="preload" href="/font/LibreBaskerville-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-        <link rel="stylesheet" href="/site.css?v=61ebe555" />
+        <link rel="stylesheet" href="/site.css?v=5973ed2c" />
     </head>
     <body>
         <a class="skip_link" href="#main">Skip to content</a>
@@ -385,19 +385,26 @@
 
             <section class="feature olympiad band_deep" id="olympiad" aria-labelledby="olympiad_heading">
                 <div class="olympiad_open">
-                    <figure class="olympiad_photo">
-                        <picture>
-                            <source srcset="/img/story/2022_suturing.avif" type="image/avif" />
-                            <img src="/img/story/2022_suturing.jpg" alt="Students in gloves suturing around a table while a tutor leans in to help, at INUGSC 2022" width="1392" height="1855" loading="lazy" />
-                        </picture>
-                        <figcaption>Suturing workshop, INUGSC 2022</figcaption>
-                    </figure>
+                    <div class="film">
+                        <div class="film_frame">
+                            <video src="/img/olympiad/film.mp4" width="1080" height="1920" playsinline preload="none" aria-label="The Surgical Olympiad video">
+                                <track kind="captions" src="/img/olympiad/captions.vtt" srclang="en-GB" label="English" />
+                            </video>
+                            <a class="film_cover" href="/img/olympiad/film.mp4">
+                                <picture>
+                                    <source srcset="/img/olympiad/cover.avif" type="image/avif" />
+                                    <img src="/img/olympiad/cover.jpg" alt="Could your team beat the best? Students in gloves suturing around a table while a tutor leans in to help, at INUGSC 2022" width="1080" height="1920" loading="lazy" />
+                                </picture>
+                                <span class="button button_on_dark film_play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0L12 7L0 14Z" /></svg>Watch the video</span>
+                            </a>
+                        </div>
+                    </div>
                     <div class="olympiad_text reveal">
                         <p class="feature_label">New for 2027</p>
                         <h2 class="feature_heading" id="olympiad_heading">The Surgical Olympiad</h2>
                         <p class="feature_tagline">Send a team from your medical school</p>
                         <p class="panel_sub">An international inter-university surgical competition. Saturday 30 January 2027.</p>
-                        <p>Teams of four from medical schools across the UK and abroad rotate through six hands-on surgical stations, competing against each other for prizes. The stations are inspired by real surgical cases, and your team is the one operating. What each station tests stays secret until the day.</p>
+                        <p>Teams of four from medical schools across the UK and abroad rotate through six hands-on surgical stations, competing against each other. The stations are inspired by real surgical cases, and your team is the one operating. What each station tests stays secret until the day. Every team is judged, and the winners are announced at the conference on Sunday.</p>
                         <p class="feature_call">Put your medical school’s skills to the test and claim the <span class="gold">very first</span> Olympiad title for your university.</p>
                         <p class="olympiad_jump"><a class="button button_line" href="#olympiad_enter">How to enter</a></p>
                     </div>
@@ -825,7 +832,7 @@
             </ul>
         </footer>
 
-        <script src="/site.js?v=60e88704"></script>
+        <script src="/site.js?v=61507618"></script>
         <script src="/generate_sponsors.js?v=c9bd747f"></script>
         <script src="/story.js?v=7f846c1d"></script>
         <script src="/check_for_tickets.js?v=0a1acb97"></script>
